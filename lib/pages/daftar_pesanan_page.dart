@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+//=================================================================
 // data pesanan laundry
 class Pesanan {
   final String namaPelanggan; // nama pelanggan pemilik cucian
@@ -20,7 +21,7 @@ class Pesanan {
     required this.catatanIsi,
   });
 }
-
+//====================================================================
 // halaman daftar pesanan
 class DaftarPesananPage extends StatelessWidget {
   const DaftarPesananPage({super.key});
@@ -86,4 +87,11 @@ class DaftarPesananPage extends StatelessWidget {
       ),
     );
   }
+}
+//=============================================================
+//kartu pesanan
+class _KartuPesanan extends StatelessWidget {
+  final Pesanan pesanan;
+  const _KartuPesanan({required this.pesanan});
+
 }
