@@ -59,10 +59,21 @@ class DaftarPesananPage extends StatelessWidget {
     return Scaffold(
       //warna background halaman
       backgroundColor: Colors.white,
+      //Bilah aplikasi di atas halaman
       appBar:AppBar(
         title:const Text('Daftar Pesanan'),
         backgroundColor: const Color(0xFFB388ff),
         foregroundColor: Colors.white,
-      )
+      ),
+
+      //isi halaman daftar kartu pesanan
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: daftarPesanan.length,
+        itemBuilder: (context, index) {
+          return_KartuPesanan(pesanan:_dataPesanan[index]);
+        },
+      ),
+
       )
   }
