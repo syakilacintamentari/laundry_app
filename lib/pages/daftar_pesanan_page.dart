@@ -132,3 +132,15 @@ Color _warnaStatusCucian(String status) {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
+             // Baris nama pelanggan dan total bayar.
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  pesanan.namaPelanggan,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
