@@ -196,3 +196,25 @@ class _LabelStatus extends StatelessWidget {
   final Color warna;
 
   const _LabelStatus({required this.teks, required this.warna});
+
+   @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+
+        // Latar label memakai warna status yang dibuat transparan
+        color: warna.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        teks,
+        style: TextStyle(
+          color: warna,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}
