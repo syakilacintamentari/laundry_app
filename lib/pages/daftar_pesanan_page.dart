@@ -24,3 +24,15 @@ class Pesanan {
 // halaman daftar pesanan
 class DaftarPesananPage extends StatelessWidget {
   const DaftarPesananPage({super.key});
+
+  static const List<Pesanan> daftarPesanan = [
+    Pesanan(
+      namaPelanggan: 'sari',
+      layanan: 'Cuci Setrika',
+      beratKG: 3.5,
+      totalBayar: 28000,
+      statusCucian: 'Dicuci',
+      statusBayar: 'Belum Bayar',
+      catatanIsi: '5aju,3 celana,1 mukena',
+    ),
+  ]
