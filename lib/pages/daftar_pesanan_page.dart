@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'tambah_pesanan_page.dart';
 
 //=================================================================
 // data pesanan laundry
@@ -79,14 +80,19 @@ class DaftarPesananPage extends StatelessWidget {
       ),
 
       //button plus dibawah
-      floatingActionButton: FloatingActionButton(onPressed: () {
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+        Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const TambahPesananPage()),
       },
       backgroundColor: const Color(0xFFF48FB1), // pink lembut
         foregroundColor: Colors.white,
         child: const Icon(Icons.add),
       ),
     );
-  }
+  },
 }
 //=============================================================
 //kartu pesanan
