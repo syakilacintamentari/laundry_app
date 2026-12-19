@@ -108,7 +108,7 @@ Color _warnaStatusCucian(String status) {
     }
   }
   }
-  
+
   // Memformat angka rupiah sederhana, contoh: 28000 menjadi Rp28.000.
   String _formatRupiah(int angka) {
     final teks = angka.toString();
@@ -119,3 +119,16 @@ Color _warnaStatusCucian(String status) {
     }
     return 'Rp$buffer';
   }
+
+   @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
