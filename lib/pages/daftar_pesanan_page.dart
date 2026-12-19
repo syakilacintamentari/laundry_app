@@ -35,4 +35,13 @@ class DaftarPesananPage extends StatelessWidget {
       statusBayar: 'Belum Bayar',
       catatanIsi: '5aju,3 celana,1 mukena',
     ),
+    Pesanan(
+      namaPelanggan: 'Pak RT',
+      layanan: 'Cuci Kering',
+      beratKg: 2.0,
+      totalBayar: 12000,
+      statusCucian: 'Selesai',
+      statusBayar: 'Lunas',
+      catatanIsi: '4 kaos, 2 celana pendek',
+    ),
   ]
