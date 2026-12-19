@@ -144,3 +144,13 @@ Color _warnaStatusCucian(String status) {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                Text(
+                  _formatRupiah(pesanan.totalBayar),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF7B1FA2),
+                  ),
+                ),
+              ],
+            ),
