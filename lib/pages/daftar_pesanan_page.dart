@@ -20,3 +20,7 @@ class Pesanan {
     required this.catatanIsi,
   });
 }
+
+// halaman daftar pesanan
+class DaftarPesananPage extends StatelessWidget {
+  const DaftarPesananPage({super.key});
