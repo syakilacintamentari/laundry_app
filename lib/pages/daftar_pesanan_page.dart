@@ -108,3 +108,14 @@ Color _warnaStatusCucian(String status) {
     }
   }
   }
+  
+  // Memformat angka rupiah sederhana, contoh: 28000 menjadi Rp28.000.
+  String _formatRupiah(int angka) {
+    final teks = angka.toString();
+    final buffer = StringBuffer();
+    for (int i = 0; i < teks.length; i++) {
+      if (i > 0 && (teks.length - i) % 3 == 0) buffer.write('.');
+      buffer.write(teks[i]);
+    }
+    return 'Rp$buffer';
+  }
