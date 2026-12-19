@@ -74,7 +74,7 @@ class DaftarPesananPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         itemCount: daftarPesanan.length,
         itemBuilder: (context, index) {
-          return_KartuPesanan(pesanan:_dataPesanan[index]);
+          return _KartuPesanan(pesanan: daftarPesanan[index]);
         },
       ),
 
@@ -106,7 +106,6 @@ Color _warnaStatusCucian(String status) {
       default: // Diterima
         return Colors.grey;
     }
-  }
   }
 
   // Memformat angka rupiah sederhana, contoh: 28000 menjadi Rp28.000.
@@ -188,6 +187,7 @@ Color _warnaStatusCucian(String status) {
       ),
     );
   }
+}
 //=============================================================
 // LABEL STATUS KECIL BERWARNA
 // Dipakai untuk status cucian dan status pembayaran
