@@ -166,3 +166,25 @@ Color _warnaStatusCucian(String status) {
               style: TextStyle(color: Colors.grey.shade700),
             ),
             const SizedBox(height: 12),
+
+            // Dua label status: status cucian dan status pembayaran
+            Row(
+              children: [
+                _LabelStatus(
+                  teks: pesanan.statusCucian,
+                  warna: _warnaStatusCucian(pesanan.statusCucian),
+                ),
+                const SizedBox(width: 8),
+                _LabelStatus(
+                  teks: pesanan.statusBayar,
+                  warna: pesanan.statusBayar == 'Lunas'
+                      ? Colors.green
+                      : Colors.red,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
