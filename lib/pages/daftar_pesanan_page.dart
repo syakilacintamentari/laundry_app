@@ -94,4 +94,17 @@ class _KartuPesanan extends StatelessWidget {
   final Pesanan pesanan;
   const _KartuPesanan({required this.pesanan});
 
-}
+// Memilih warna label berdasarkan status cucian
+Color _warnaStatusCucian(String status) {
+  switch (status) {
+   case 'Dicuci':
+        return Colors.blue;
+      case 'Selesai':
+        return Colors.green;
+      case 'Diambil':
+        return Colors.purple;
+      default: // Diterima
+        return Colors.grey;
+    }
+  }
+  }
