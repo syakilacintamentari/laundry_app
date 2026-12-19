@@ -156,5 +156,13 @@ Color _warnaStatusCucian(String status) {
             ),
             const SizedBox(height: 4),
 
-            // Layanan dan berat cucian.
-            Text('${pesanan.layanan} • ${pesanan.beratKg} kg'),
+            // Layanan dan berat cucian
+            Text('${pesanan.layanan} - ${pesanan.beratKg} kg'),
+
+            // Catatan isi cucian, biar tidak tertukar dengan pelanggan lain
+            const SizedBox(height: 4),
+            Text(
+              'Isi: ${pesanan.catatanIsi}',
+              style: TextStyle(color: Colors.grey.shade700),
+            ),
+            const SizedBox(height: 12),
