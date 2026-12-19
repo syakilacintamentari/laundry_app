@@ -9,4 +9,14 @@ class Pesanan {
   final String statusCucian; // Diterima, Dicuci, Selesai, Diambil
   final String statusBayar; // Lunas atau Belum Bayar
   final String catatanIsi; // isi cucian, biar tidak tertukar
+
+  const Pesanan({
+    required this.namaPelanggan,
+    required this.layanan,
+    required this.beratKg,
+    required this.totalBayar,
+    required this.statusCucian,
+    required this.statusBayar,
+    required this.catatanIsi,
+  });
 }
