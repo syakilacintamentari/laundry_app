@@ -54,3 +54,15 @@ class DaftarPesananPage extends StatelessWidget {
       catatanIsi: '6 baju kerja, 1 rok',
     ),
   ];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      //warna background halaman
+      backgroundColor: Colors.white,
+      appBar:AppBar(
+        title:const Text('Daftar Pesanan'),
+        backgroundColor: const Color(0xFFB388ff),
+        foregroundColor: Colors.white,
+      )
+      )
+  }
