@@ -188,3 +188,11 @@ Color _warnaStatusCucian(String status) {
       ),
     );
   }
+//=============================================================
+// LABEL STATUS KECIL BERWARNA
+// Dipakai untuk status cucian dan status pembayaran
+class _LabelStatus extends StatelessWidget {
+  final String teks;
+  final Color warna;
+
+  const _LabelStatus({required this.teks, required this.warna});
