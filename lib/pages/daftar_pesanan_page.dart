@@ -29,7 +29,7 @@ class DaftarPesananPage extends StatelessWidget {
     Pesanan(
       namaPelanggan: 'sari',
       layanan: 'Cuci Setrika',
-      beratKG: 3.5,
+      beratKg: 3.5,
       totalBayar: 28000,
       statusCucian: 'Dicuci',
       statusBayar: 'Belum Bayar',
@@ -44,4 +44,13 @@ class DaftarPesananPage extends StatelessWidget {
       statusBayar: 'Lunas',
       catatanIsi: '4 kaos, 2 celana pendek',
     ),
-  ]
+     Pesanan(
+      namaPelanggan: 'Mbak Dewi',
+      layanan: 'Cuci Setrika',
+      beratKg: 4.2,
+      totalBayar: 33600,
+      statusCucian: 'Diterima',
+      statusBayar: 'Belum Bayar',
+      catatanIsi: '6 baju kerja, 1 rok',
+    ),
+  ];
