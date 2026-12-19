@@ -57,8 +57,10 @@ class DaftarPesananPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       //warna background halaman
       backgroundColor: Colors.white,
+
       //Bilah aplikasi di atas halaman
       appBar:AppBar(
         title:const Text('Daftar Pesanan'),
@@ -75,5 +77,13 @@ class DaftarPesananPage extends StatelessWidget {
         },
       ),
 
-      )
+      //button plus dibawah
+      floatingActionButton: FloatingActionButton(onPressed: () {
+      },
+      backgroundColor: const Color(0xFFF48FB1), // pink lembut
+        foregroundColor: Colors.white,
+        child: const Icon(Icons.add),
+      ),
+    );
   }
+}
