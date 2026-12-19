@@ -35,7 +35,7 @@ class DaftarPesananPage extends StatelessWidget {
       totalBayar: 28000,
       statusCucian: 'Dicuci',
       statusBayar: 'Belum Bayar',
-      catatanIsi: '5aju,3 celana,1 mukena',
+      catatanIsi: '5 baju,3 celana,1 mukena',
     ),
     Pesanan(
       namaPelanggan: 'Pak RT',
@@ -85,14 +85,15 @@ class DaftarPesananPage extends StatelessWidget {
         Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const TambahPesananPage()),
+        builder: (context) => const TambahPesananPage()
+        ),
       },
       backgroundColor: const Color(0xFFF48FB1), // pink lembut
         foregroundColor: Colors.white,
         child: const Icon(Icons.add),
       ),
     );
-  },
+  }
 }
 //=============================================================
 //kartu pesanan
