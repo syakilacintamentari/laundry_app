@@ -27,7 +27,8 @@ final TextEditingController catatanController = TextEditingController();
 // menghitung total bayar otomatis
 int get totalBayar {
     final harga = daftarLayanan[layananTerpilih] ?? 0;
-    final berat = double.tryParse(beratController.text) ?? 0;
+    //final berat = double.tryParse(beratController.text) ?? 0;
+     final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0; //agar bisa membaca koma
     return (berat * harga).round();
   }
 
@@ -158,7 +159,7 @@ void _simpanPesanan() {
           ),
           const SizedBox(height: 24),
 
-           // Tombol simpan pesanan
+           // buttom simpan pesanan
           ElevatedButton(
             onPressed: _simpanPesanan,
             style: ElevatedButton.styleFrom(
