@@ -24,9 +24,20 @@ String? layananTerpilih;
 final TextEditingController beratController = TextEditingController();
 final TextEditingController catatanController = TextEditingController();
 
-// menghitung total ayar otomatis
+// menghitung total bayar otomatis
 int get totalBayar {
     final harga = daftarLayanan[layananTerpilih] ?? 0;
     final berat = double.tryParse(beratController.text) ?? 0;
     return (berat * harga).round();
+  }
+
+  // MEMFORMAT ANGKA RUPIAH
+  String _formatRupiah(int angka) {
+    final teks = angka.toString();
+    final buffer = StringBuffer();
+    for (int i = 0; i < teks.length; i++) {
+      if (i > 0 && (teks.length - i) % 3 == 0) buffer.write('.');
+      buffer.write(teks[i]);
+    }
+    return 'Rp$buffer';
   }
