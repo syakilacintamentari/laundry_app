@@ -157,3 +157,19 @@ void _simpanPesanan() {
             ],
           ),
           const SizedBox(height: 24),
+
+           // Tombol simpan pesanan
+          ElevatedButton(
+            onPressed: _simpanPesanan,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFF48FB1),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+            child: const Text('Simpan Pesanan'),
+          ),
+        ],
+      ),
+    );
+  }
+}
