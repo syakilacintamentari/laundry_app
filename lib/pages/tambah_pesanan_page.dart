@@ -23,3 +23,10 @@ String? pelangganTerpilih;
 String? layananTerpilih;
 final TextEditingController beratController = TextEditingController();
 final TextEditingController catatanController = TextEditingController();
+
+// menghitung total ayar otomatis
+int get totalBayar {
+    final harga = daftarLayanan[layananTerpilih] ?? 0;
+    final berat = double.tryParse(beratController.text) ?? 0;
+    return (berat * harga).round();
+  }
