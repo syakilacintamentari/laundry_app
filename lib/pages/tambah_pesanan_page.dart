@@ -70,3 +70,7 @@ void _simpanPesanan() {
         backgroundColor: const Color(0xFFB388FF),
         foregroundColor: Colors.white,
       ),
+      // Isi halaman: form yang bisa digeser ke bawah
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
