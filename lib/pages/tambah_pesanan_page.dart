@@ -126,3 +126,14 @@ void _simpanPesanan() {
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 16),
+
+          // Kolom catatan isi cucian, biar tidak tertukar
+          TextField(
+            controller: catatanController,
+            decoration: const InputDecoration(
+              labelText: 'Catatan isi cucian',
+              hintText: 'Contoh: 5 baju, 3 celana, 1 mukena',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 24),
