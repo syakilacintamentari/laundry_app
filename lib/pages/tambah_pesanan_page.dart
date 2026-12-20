@@ -137,3 +137,23 @@ void _simpanPesanan() {
             ),
           ),
           const SizedBox(height: 24),
+
+           // Total bayar yang terhitung otomatis
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Total Bayar',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                _formatRupiah(totalBayar),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF7B1FA2),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
