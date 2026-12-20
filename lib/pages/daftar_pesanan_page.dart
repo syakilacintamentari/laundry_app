@@ -87,6 +87,7 @@ class DaftarPesananPage extends StatelessWidget {
       MaterialPageRoute(
         builder: (context) => const TambahPesananPage()
         ),
+        );
       },
       backgroundColor: const Color(0xFFF48FB1), // pink lembut
         foregroundColor: Colors.white,
