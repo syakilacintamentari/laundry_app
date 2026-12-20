@@ -17,3 +17,9 @@ class _TambahPesananPageState extends State<TambahPesananPage> {
     'Cuci Kering': 6000,
     'Cuci Setrika': 8000,
   };
+
+// pilihan dan isi form
+String? pelangganTerpilih;
+String? layananTerpilih;
+final TextEditingController beratController = TextEditingController();
+final TextEditingController catatanController = TextEditingController();
