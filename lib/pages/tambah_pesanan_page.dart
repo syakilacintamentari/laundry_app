@@ -74,3 +74,18 @@ void _simpanPesanan() {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+           // Pilihan pelanggan
+          DropdownButtonFormField<String>(
+            decoration: const InputDecoration(
+              labelText: 'Pelanggan',
+              border: OutlineInputBorder(),
+            ),
+            value: pelangganTerpilih,
+            items: daftarPelanggan
+                .map((nama) => DropdownMenuItem(value: nama, child: Text(nama)))
+                .toList(),
+            onChanged: (nilai) {
+              setState(() => pelangganTerpilih = nilai);
+            },
+          ),
+          const SizedBox(height: 16),
