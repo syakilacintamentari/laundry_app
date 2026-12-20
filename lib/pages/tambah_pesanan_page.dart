@@ -45,6 +45,14 @@ int get totalBayar {
 
 // buttom simpan
 void _simpanPesanan() {
+    // Validasi pelanggan, layanan, dan berat wajib diisi
+    final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
+    if (pelangganTerpilih == null || layananTerpilih == null || berat <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Isi pelanggan, layanan, dan berat dulu ya')),
+      );
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Pesanan berhasil disimpan')),
     );
