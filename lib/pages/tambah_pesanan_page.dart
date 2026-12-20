@@ -10,3 +10,10 @@ class TambahPesananPage extends StatefulWidget {
 }
 
 class _TambahPesananPageState extends State<TambahPesananPage> {
+
+  // data pilihan
+  final List<String> daftarPelanggan = ['Sari', 'Pak RT', 'Mbak Dewi'];
+  final Map<String, int> daftarLayanan = {
+    'Cuci Kering': 6000,
+    'Cuci Setrika': 8000,
+  };
