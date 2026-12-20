@@ -63,4 +63,10 @@ void _simpanPesanan() {
     return Scaffold(
       // Warna latar halaman
       backgroundColor: Colors.white,
-      
+
+       // Bilah aplikasi di atas halaman
+      appBar: AppBar(
+        title: const Text('Tambah Pesanan'),
+        backgroundColor: const Color(0xFFB388FF),
+        foregroundColor: Colors.white,
+      ),
