@@ -57,3 +57,10 @@ void _simpanPesanan() {
     catatanController.dispose();
     super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      // Warna latar halaman
+      backgroundColor: Colors.white,
+      
