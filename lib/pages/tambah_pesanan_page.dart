@@ -112,3 +112,17 @@ void _simpanPesanan() {
             },
           ),
           const SizedBox(height: 16),
+
+          // Kolom berat cucian dalam kilogram
+          // Setiap ketikan memperbarui total bayar otomatis
+          TextField(
+            controller: beratController,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(
+              labelText: 'Berat cucian (kg)',
+              hintText: 'Contoh: 3.5',
+              border: OutlineInputBorder(),
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
