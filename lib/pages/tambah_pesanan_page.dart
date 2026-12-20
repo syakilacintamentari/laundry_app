@@ -41,3 +41,11 @@ int get totalBayar {
     }
     return 'Rp$buffer';
   }
+
+// buttom simpan
+void _simpanPesanan() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Pesanan berhasil disimpan')),
+    );
+    Navigator.pop(context);
+  }
