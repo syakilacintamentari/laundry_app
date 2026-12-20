@@ -49,3 +49,11 @@ void _simpanPesanan() {
     );
     Navigator.pop(context);
   }
+
+  @override
+  void dispose() {
+    // Membersihkan controller saat halaman ditutup
+    beratController.dispose();
+    catatanController.dispose();
+    super.dispose();
+  }
