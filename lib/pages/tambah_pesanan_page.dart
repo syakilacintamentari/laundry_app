@@ -89,3 +89,26 @@ void _simpanPesanan() {
             },
           ),
           const SizedBox(height: 16),
+
+          // Pilihan layanan beserta harganya
+          DropdownButtonFormField<String>(
+            decoration: const InputDecoration(
+              labelText: 'Layanan',
+              border: OutlineInputBorder(),
+            ),
+            value: layananTerpilih,
+            items: daftarLayanan.entries
+                .map(
+                  (layanan) => DropdownMenuItem(
+                    value: layanan.key,
+                    child: Text(
+                      '${layanan.key} - ${_formatRupiah(layanan.value)}/kg',
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: (nilai) {
+              setState(() => layananTerpilih = nilai);
+            },
+          ),
+          const SizedBox(height: 16),
