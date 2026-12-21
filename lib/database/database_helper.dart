@@ -13,3 +13,12 @@ class DatabaseHelper {
   static Database? _database;
 
   DatabaseHelper._init();
+
+   // -----------------------------------------------------------
+  // MENGAMBIL DATABASE
+  // Kalau database belum dibuka, buka dulu. Kalau sudah, pakai yang ada.
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDB('laundryku.db');
+    return _database!;
+  }
