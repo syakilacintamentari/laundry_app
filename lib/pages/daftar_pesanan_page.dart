@@ -109,6 +109,13 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
 
+                   // Pilihan status cucian, urut dari awal sampai diambil
+                  DropdownButtonFormField<String>(
+                    value: statusCucian,
+                    decoration: const InputDecoration(
+                      labelText: 'Status cucian',
+                    ),
+
 
   @override
   Widget build(BuildContext context) {
