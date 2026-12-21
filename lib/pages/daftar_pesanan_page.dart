@@ -123,6 +123,16 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       ),
     );
   }
+
+  // -----------------------------------------------------------
+  // ISI HALAMAN
+  // Memilih tampilan berdasarkan keadaan data:
+  // masih loading, error, kosong, atau daftar pesanan.
+  Widget _isiHalaman() {
+    // Keadaan loading: data masih diambil dari database
+    if (sedangMemuat) {
+      return const Center(child: CircularProgressIndicator());
+    }
 }
 //=============================================================
 //kartu pesanan
