@@ -63,7 +63,7 @@ Future<void> _simpanPesanan() async {
     //agar 3,5 dan 3.5 sama sama terbaca
     final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
     try{
-      
+
        // Mencari id pelanggan dan id layanan dari nama yang dipilih
       final pelangganId = await DatabaseHelper.instance
           .cariAtauBuatPelanggan(pelangganTerpilih!);
@@ -71,6 +71,19 @@ Future<void> _simpanPesanan() async {
         layananTerpilih!,
         daftarLayanan[layananTerpilih] ?? 0,
       );
+
+        // Menyimpan pesanan baru ke tabel pesanan
+      // Status awalnya Diterima dan Belum Bayar
+      await DatabaseHelper.instance.simpanPesanan({
+        'pelangganId': pelangganId,
+        'layananId': layananId,
+        'beratKg': berat,
+        'catatanIsi': catatanController.text.trim(),
+        'totalBayar': totalBayar,
+        'statusCucian': 'Diterima',
+        'statusPembayaran': 'Belum Bayar',
+        'tanggalMasuk': DateTime.now().toIso8601String(),
+      });
     }
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Pesanan berhasil disimpan')),
