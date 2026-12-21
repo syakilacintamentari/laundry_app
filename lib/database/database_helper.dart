@@ -1,2 +1,15 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+
+// =============================================================
+// DATABASE HELPER
+// Satu tempat untuk membuka database dan membuat tabel.
+// Tabelnya ada tiga: pelanggan, layanan, dan pesanan.
+class DatabaseHelper {
+  // -----------------------------------------------------------
+  // SATU INSTANCE SAJA
+  // Database dibuka lewat satu pintu yang sama di seluruh aplikasi.
+  static final DatabaseHelper instance = DatabaseHelper._init();
+  static Database? _database;
+
+  DatabaseHelper._init();
