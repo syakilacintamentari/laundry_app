@@ -158,7 +158,15 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       );
     }
 
-    
+     // Keadaan normal: tampilkan daftar kartu pesanan
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: daftarPesanan.length,
+      itemBuilder: (context, index) {
+        return _KartuPesanan(pesanan: daftarPesanan[index]);
+      },
+    );
+  }
 }
 //=============================================================
 //kartu pesanan
