@@ -22,3 +22,12 @@ class DatabaseHelper {
     _database = await _initDB('laundryku.db');
     return _database!;
   }
+
+   // -----------------------------------------------------------
+  // MEMBUKA FILE DATABASE
+  // File laundryku.db disimpan di folder database bawaan HP.
+  Future<Database> _initDB(String filePath) async {
+    final dbPath = await getDatabasesPath();
+    final path = join(dbPath, filePath);
+    return await openDatabase(path, version: 1, onCreate: _createDB);
+  }
