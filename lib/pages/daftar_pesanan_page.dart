@@ -42,6 +42,14 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
   // Pesan error kalau database gagal dibaca
   String? pesanError;
 
+   @override
+  void initState() {
+    super.initState();
+    // Saat halaman pertama dibuka, langsung ambil data dari database
+    _muatPesanan();
+  }
+
+
   static const List<Pesanan> daftarPesanan = [
     Pesanan(
       namaPelanggan: 'sari',
