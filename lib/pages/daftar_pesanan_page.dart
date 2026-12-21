@@ -25,8 +25,12 @@ class Pesanan {
 }
 //====================================================================
 // halaman daftar pesanan
-class DaftarPesananPage extends StatelessWidget {
+class DaftarPesananPage extends StatefulWidget {
   const DaftarPesananPage({super.key});
+
+  @override
+  State<DaftarPesananPage> createState() => _DaftarPesananPageState();
+}
 
   static const List<Pesanan> daftarPesanan = [
     Pesanan(
