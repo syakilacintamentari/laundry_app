@@ -168,7 +168,19 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       },
     );
 
+    // Kalau pengguna menekan Batal, tidak ada yang diubah
+    if (disimpan != true) return;
 
+    try {
+
+      // Menyimpan status baru ke database berdasarkan id pesanan
+      await DatabaseHelper.instance.ubahStatusPesanan(
+        pesanan.id,
+        statusCucian,
+        statusBayar,
+      );
+
+      
   @override
   Widget build(BuildContext context) {
     return Scaffold(
