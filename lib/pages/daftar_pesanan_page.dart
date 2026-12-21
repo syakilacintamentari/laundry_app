@@ -104,13 +104,8 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       ),
 
       //isi halaman daftar kartu pesanan
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: daftarPesanan.length,
-        itemBuilder: (context, index) {
-          return _KartuPesanan(pesanan: daftarPesanan[index]);
-        },
-      ),
+      //isi halaman: loading, error, kosong, atau daftar kartu pesanan
+      body: _isiHalaman(),
 
       //button plus dibawah
       floatingActionButton: FloatingActionButton(
