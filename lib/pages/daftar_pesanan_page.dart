@@ -129,6 +129,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
   // Memilih tampilan berdasarkan keadaan data:
   // masih loading, error, kosong, atau daftar pesanan.
   Widget _isiHalaman() {
+
     // Keadaan loading: data masih diambil dari database
     if (sedangMemuat) {
       return const Center(child: CircularProgressIndicator());
@@ -162,8 +163,13 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
       itemCount: daftarPesanan.length,
-      itemBuilder: (context, index) {
-        return _KartuPesanan(pesanan: daftarPesanan[index]);
+            itemBuilder: (context, index) {
+              
+        // Kartu bisa diketuk untuk mengubah status pesanannya
+        return GestureDetector(
+          onTap: () => _pilihStatus(daftarPesanan[index]),
+          child: _KartuPesanan(pesanan: daftarPesanan[index]),
+        );
       },
     );
   }
