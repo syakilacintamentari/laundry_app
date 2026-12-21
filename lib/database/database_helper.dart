@@ -45,3 +45,13 @@ class DatabaseHelper {
         alamat TEXT
       )
     ''');
+
+     // Tabel layanan: id, nama layanan, harga per kg, estimasi selesai
+    await db.execute('''
+      CREATE TABLE layanan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        namaLayanan TEXT NOT NULL,
+        hargaPerKg INTEGER NOT NULL,
+        estimasiSelesai TEXT
+      )
+    ''');
