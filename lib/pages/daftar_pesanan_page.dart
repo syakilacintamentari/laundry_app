@@ -58,6 +58,33 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       sedangMemuat = true;
       pesanError = null;
     });
+    try {
+      final hasil = await DatabaseHelper.instance.ambilSemuaPesanan();
+
+      if (!mounted) return;
+      setState(() {
+        daftarPesanan = hasil.map((baris) {
+          return Pesanan(
+            namaPelanggan: baris['namaPelanggan'] as String,
+            layanan: baris['namaLayanan'] as String,
+            beratKg: (baris['beratKg'] as num).toDouble(),
+            totalBayar: baris['totalBayar'] as int,
+            statusCucian: baris['statusCucian'] as String,
+            statusBayar: baris['statusPembayaran'] as String,
+            catatanIsi: (baris['catatanIsi'] as String?) ?? '',
+          );
+
+          }).toList();
+        sedangMemuat = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        sedangMemuat = false;
+        pesanError = 'Gagal membaca data pesanan';
+      });
+    }
+  }
 
   static const List<Pesanan> daftarPesanan = [
     Pesanan(
