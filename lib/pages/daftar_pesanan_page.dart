@@ -152,6 +152,23 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                         )
 
 
+                         actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: const Text('Batal'),
+                ),
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  child: const Text('Simpan'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
