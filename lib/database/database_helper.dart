@@ -75,3 +75,11 @@ class DatabaseHelper {
       )
     ''');
   }
+
+   // -----------------------------------------------------------
+  // MENYIMPAN PESANAN BARU
+  // Data pesanan dikirim sebagai Map, lalu dimasukkan ke tabel pesanan.
+  Future<int> simpanPesanan(Map<String, dynamic> dataPesanan) async {
+    final db = await instance.database;
+    return await db.insert('pesanan', dataPesanan);
+  }
