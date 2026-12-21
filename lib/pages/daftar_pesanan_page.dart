@@ -99,6 +99,16 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     String statusCucian = pesanan.statusCucian;
     String statusBayar = pesanan.statusBayar;
 
+     // StatefulBuilder supaya pilihan di dalam kotak
+        // bisa berubah saat pengguna memilih yang lain
+        return StatefulBuilder(
+          builder: (context, setStateDialog) {
+            return AlertDialog(
+              title: Text('Status ${pesanan.namaPelanggan}'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+
 
   @override
   Widget build(BuildContext context) {
