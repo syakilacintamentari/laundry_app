@@ -84,13 +84,20 @@ Future<void> _simpanPesanan() async {
         'statusPembayaran': 'Belum Bayar',
         'tanggalMasuk': DateTime.now().toIso8601String(),
       });
+     if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pesanan berhasil disimpan')),
+      );
+      Navigator.pop(context);
+    } catch (e) {
+      // Kalau penyimpanan gagal, tampilkan pesan supaya tidak diam saja
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Gagal menyimpan pesanan, coba lagi ya')),
+      );
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Pesanan berhasil disimpan')),
-    );
-    Navigator.pop(context);
   }
-
+  
   @override
   void dispose() {
     // Membersihkan controller saat halaman ditutup
