@@ -5,6 +5,7 @@ import '../database/database_helper.dart';
 //=================================================================
 // data pesanan laundry
 class Pesanan {
+  final int id; // nomor pesanan di database, untuk mengubah statusnya
   final String namaPelanggan; // nama pelanggan pemilik cucian
   final String layanan; // contoh: Cuci Kering, Cuci Setrika
   final double beratKg; // berat cucian dalam kilogram
@@ -14,6 +15,7 @@ class Pesanan {
   final String catatanIsi; // isi cucian, biar tidak tertukar
 
   const Pesanan({
+    required this.id,
     required this.namaPelanggan,
     required this.layanan,
     required this.beratKg,
@@ -65,6 +67,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       setState(() {
         daftarPesanan = hasil.map((baris) {
           return Pesanan(
+            id: baris['id'] as int,
             namaPelanggan: baris['namaPelanggan'] as String,
             layanan: baris['namaLayanan'] as String,
             beratKg: (baris['beratKg'] as num).toDouble(),
