@@ -243,6 +243,13 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                   kataKunci = nilai;
                 });
               },
+            ),
+          ),
+
+          // Daftar pesanan mengisi sisa ruang di bawah kolom pencarian
+          Expanded(child: _isiHalaman()),
+        ],
+      ),
           
       //button plus dibawah
       floatingActionButton: FloatingActionButton(
