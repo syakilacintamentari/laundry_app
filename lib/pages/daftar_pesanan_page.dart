@@ -151,6 +151,16 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                           ),
                         )
 
+                         .toList(),
+                    onChanged: (nilai) {
+                      if (nilai != null) {
+                        setStateDialog(() => statusBayar = nilai);
+                      }
+                    },
+                  ),
+                ],
+              ),
+
 
                          actions: [
                 TextButton(
@@ -183,7 +193,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       // Daftar dimuat ulang supaya label statusnya langsung berubah
       _muatPesanan();
     } catch (e) {
-      
+
       // Kalau gagal, tampilkan pesan supaya tidak diam saja
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
