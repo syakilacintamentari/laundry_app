@@ -180,7 +180,19 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
         statusBayar,
       );
 
+      // Daftar dimuat ulang supaya label statusnya langsung berubah
+      _muatPesanan();
+    } catch (e) {
       
+      // Kalau gagal, tampilkan pesan supaya tidak diam saja
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Gagal mengubah status, coba lagi ya')),
+      );
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
