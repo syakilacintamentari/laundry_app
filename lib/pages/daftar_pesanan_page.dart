@@ -44,6 +44,9 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
   // Pesan error kalau database gagal dibaca
   String? pesanError;
 
+  // Kata kunci pencarian nama pelanggan yang diketik pengguna
+  String kataKunci = '';
+
    @override
   void initState() {
     super.initState();
