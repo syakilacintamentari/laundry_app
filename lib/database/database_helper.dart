@@ -146,4 +146,26 @@ class DatabaseHelper {
       'estimasiSelesai': '',
     });
   }
+
+  // -----------------------------------------------------------
+  // MENGUBAH STATUS PESANAN
+  // Mengubah status cucian dan status pembayaran satu pesanan
+  // berdasarkan id-nya. Contohnya cucian yang tadinya Diterima
+  // diubah menjadi Dicuci, atau pembayaran menjadi Lunas.
+  Future<int> ubahStatusPesanan(
+    int id,
+    String statusCucian,
+    String statusPembayaran,
+  ) async {
+    final db = await instance.database;
+    return await db.update(
+      'pesanan',
+      {
+        'statusCucian': statusCucian,
+        'statusPembayaran': statusPembayaran,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
 }
