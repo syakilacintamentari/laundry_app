@@ -99,6 +99,10 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     String statusCucian = pesanan.statusCucian;
     String statusBayar = pesanan.statusBayar;
 
+    final disimpan = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+
      // StatefulBuilder supaya pilihan di dalam kotak
         // bisa berubah saat pengguna memilih yang lain
         return StatefulBuilder(
@@ -115,6 +119,14 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                     decoration: const InputDecoration(
                       labelText: 'Status cucian',
                     ),
+
+                    items: const ['Diterima', 'Dicuci', 'Selesai', 'Diambil']
+                        .map(
+                          (status) => DropdownMenuItem(
+                            value: status,
+                            child: Text(status),
+                          ),
+                        )
 
 
   @override
