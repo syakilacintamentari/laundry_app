@@ -36,6 +36,12 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
   // Daftar pesanan yang dibaca dari database
   List<Pesanan> daftarPesanan = [];
 
+   // Penanda halaman masih mengambil data dari database
+  bool sedangMemuat = true;
+
+  // Pesan error kalau database gagal dibaca
+  String? pesanError;
+
   static const List<Pesanan> daftarPesanan = [
     Pesanan(
       namaPelanggan: 'sari',
