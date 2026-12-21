@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 // Halaman tujuan ke menu Pelanggan
 import 'pelanggan_page.dart';
+//halaman tujuan ke menu layanan
+import 'layanan_page.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -130,7 +132,12 @@ class BerandaPage extends StatelessWidget{
                   warnaKartu: warnaKartuPink,
                   warnaKotakIkon: warnaPinkMuda,
                   warnaIkon: warnaPink,
-                  onTap:() {},
+                  //klik menu layanan pindah ke halaman layanan
+                  onTap:() {
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=> const LayananPage(),
+                    ),
+                    );
+                  },
                 ),
                 ),
             ],
