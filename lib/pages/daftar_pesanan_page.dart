@@ -49,6 +49,15 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     _muatPesanan();
   }
 
+  // =================================================================
+  // mengambil pesanan dari database, lalu diubah menjadi objek Pesanan
+  // Hasil dari database diubah menjadi objek Pesanan supaya
+  // kartu pesanan yang sudah ada tetap bisa dipakai.
+  Future<void> _muatPesanan() async {
+    setState(() {
+      sedangMemuat = true;
+      pesanError = null;
+    });
 
   static const List<Pesanan> daftarPesanan = [
     Pesanan(
