@@ -32,6 +32,10 @@ class DaftarPesananPage extends StatefulWidget {
   State<DaftarPesananPage> createState() => _DaftarPesananPageState();
 }
 
+class _DaftarPesananPageState extends State<DaftarPesananPage> {
+  // Daftar pesanan yang dibaca dari database
+  List<Pesanan> daftarPesanan = [];
+
   static const List<Pesanan> daftarPesanan = [
     Pesanan(
       namaPelanggan: 'sari',
