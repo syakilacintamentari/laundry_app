@@ -55,3 +55,23 @@ class DatabaseHelper {
         estimasiSelesai TEXT
       )
     ''');
+
+    // Tabel pesanan: menyimpan id pelanggan dan id layanan,
+    // berat, catatan isi cucian, total, status cucian,
+    // status pembayaran, dan tanggal masuk
+    await db.execute('''
+      CREATE TABLE pesanan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        pelangganId INTEGER NOT NULL,
+        layananId INTEGER NOT NULL,
+        beratKg REAL NOT NULL,
+        catatanIsi TEXT,
+        totalBayar INTEGER NOT NULL,
+        statusCucian TEXT NOT NULL,
+        statusPembayaran TEXT NOT NULL,
+        tanggalMasuk TEXT NOT NULL,
+        FOREIGN KEY (pelangganId) REFERENCES pelanggan (id),
+        FOREIGN KEY (layananId) REFERENCES layanan (id)
+      )
+    ''');
+  }
