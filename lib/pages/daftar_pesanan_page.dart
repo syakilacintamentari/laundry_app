@@ -89,6 +89,17 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     }
   }
 
+  // =========================================================
+  // memilih status baru
+  // Menampilkan kotak pilihan status cucian dan status
+  // pembayaran. Kalau tombol Simpan ditekan, status barunya
+  // disimpan ke database lalu daftarnya dimuat ulang.
+  Future<void> _pilihStatus(Pesanan pesanan) async {
+    // Pilihan awalnya mengikuti status pesanan saat ini
+    String statusCucian = pesanan.statusCucian;
+    String statusBayar = pesanan.statusBayar;
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -164,7 +175,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       padding: const EdgeInsets.all(16),
       itemCount: daftarPesanan.length,
             itemBuilder: (context, index) {
-              
+
         // Kartu bisa diketuk untuk mengubah status pesanannya
         return GestureDetector(
           onTap: () => _pilihStatus(daftarPesanan[index]),
