@@ -99,4 +99,51 @@ class DatabaseHelper {
       ORDER BY pesanan.id DESC
     ''');
   }
+
+    // -----------------------------------------------------------
+  // MENCARI ATAU MEMBUAT PELANGGAN
+  // Form memilih nama pelanggan, sedangkan tabel pesanan
+  // menyimpan id pelanggan. Fungsi ini mencari nama itu di
+  // tabel pelanggan. Kalau sudah ada, id lamanya dipakai lagi
+  // supaya pelanggan yang sama tidak tercatat dua kali.
+  // Kalau belum ada, baris pelanggan baru dibuat.
+  Future<int> cariAtauBuatPelanggan(String nama) async {
+    final db = await instance.database;
+    final hasil = await db.query(
+      'pelanggan',
+      where: 'nama = ?',
+      whereArgs: [nama],
+      limit: 1,
+    );
+    if (hasil.isNotEmpty) {
+      return hasil.first['id'] as int;
+    }
+    return await db.insert('pelanggan', {
+      'nama': nama,
+      'noHp': '-',
+      'alamat': '',
+    });
+  }
+
+  // -----------------------------------------------------------
+  // MENCARI ATAU MEMBUAT LAYANAN
+  // Sama seperti pelanggan: nama layanan dari form dicarikan
+  // id-nya di tabel layanan, atau dibuatkan kalau belum ada.
+  Future<int> cariAtauBuatLayanan(String namaLayanan, int hargaPerKg) async {
+    final db = await instance.database;
+    final hasil = await db.query(
+      'layanan',
+      where: 'namaLayanan = ?',
+      whereArgs: [namaLayanan],
+      limit: 1,
+    );
+    if (hasil.isNotEmpty) {
+      return hasil.first['id'] as int;
+    }
+    return await db.insert('layanan', {
+      'namaLayanan': namaLayanan,
+      'hargaPerKg': hargaPerKg,
+      'estimasiSelesai': '',
+    });
+  }
 }
