@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../database/database_helper.dart';
 
 //=================================================================
 // halaman tambah pesanan
@@ -44,15 +45,19 @@ int get totalBayar {
   }
 
 // buttom simpan
-void _simpanPesanan() {
+Future<void> _simpanPesanan() async {
     // Validasi pelanggan, layanan, dan berat wajib diisi
     final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
-    if (pelangganTerpilih == null || layananTerpilih == null || berat <= 0) {
+    if (pelangganTerpilih == null ||
+        layananTerpilih == null ||
+        beratController.text.trim().isEmpty) {
+
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Isi pelanggan, layanan, dan berat dulu ya')),
       );
       return;
     }
+    
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Pesanan berhasil disimpan')),
     );
