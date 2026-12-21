@@ -238,6 +238,9 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                 prefixIcon: Icon(Icons.search),
               ),
               onChanged: (nilai) {
+                // Setiap huruf yang diketik langsung menyaring daftar
+                setState(() {
+                  kataKunci = nilai;
                 });
               },
           
