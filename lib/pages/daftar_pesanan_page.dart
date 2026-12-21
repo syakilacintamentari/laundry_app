@@ -227,8 +227,20 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
 
       //isi halaman: kolom pencarian di atas, daftar pesanan di bawahnya
       body: Column(
-        children: 
+        children: [
 
+          // Kolom pencarian nama pelanggan
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              decoration: const InputDecoration(
+                labelText: 'Cari pelanggan',
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (nilai) {
+                });
+              },
+          
       //button plus dibawah
       floatingActionButton: FloatingActionButton(
         onPressed: () async{
