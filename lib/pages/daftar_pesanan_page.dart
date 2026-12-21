@@ -313,17 +313,24 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
           .toLowerCase()
           .contains(kataKunci.toLowerCase());
     }).toList();
-    
+
+    // Keadaan kosong hasil pencarian: nama yang dicari tidak ditemukan
+    if (hasilCari.isEmpty) {
+      return const Center(
+        child: Text('Pesanan dengan nama itu tidak ditemukan'),
+      );
+    }
+
      // Keadaan normal: tampilkan daftar kartu pesanan
     return ListView.builder(
       padding: const EdgeInsets.all(16),
-      itemCount: daftarPesanan.length,
+      itemCount: hasilCari.length,
             itemBuilder: (context, index) {
 
         // Kartu bisa diketuk untuk mengubah status pesanannya
         return GestureDetector(
-          onTap: () => _pilihStatus(daftarPesanan[index]),
-          child: _KartuPesanan(pesanan: daftarPesanan[index]),
+          onTap: () => _pilihStatus(hasilCari[index]),
+          child: _KartuPesanan(pesanan: hasilCari[index]),
         );
       },
     );
