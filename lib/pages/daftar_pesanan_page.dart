@@ -128,6 +128,29 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
                           ),
                         )
 
+                         .toList(),
+                    onChanged: (nilai) {
+                      if (nilai != null) {
+                        setStateDialog(() => statusCucian = nilai);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 12),
+
+                   // Pilihan status pembayaran
+                  DropdownButtonFormField<String>(
+                    value: statusBayar,
+                    decoration: const InputDecoration(
+                      labelText: 'Status pembayaran',
+                    ),
+                    items: const ['Belum Bayar', 'Lunas']
+                        .map(
+                          (status) => DropdownMenuItem(
+                            value: status,
+                            child: Text(status),
+                          ),
+                        )
+
 
   @override
   Widget build(BuildContext context) {
