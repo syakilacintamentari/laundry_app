@@ -98,6 +98,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
   // pembayaran. Kalau tombol Simpan ditekan, status barunya
   // disimpan ke database lalu daftarnya dimuat ulang.
   Future<void> _pilihStatus(Pesanan pesanan) async {
+
     // Pilihan awalnya mengikuti status pesanan saat ini
     String statusCucian = pesanan.statusCucian;
     String statusBayar = pesanan.statusBayar;
@@ -223,6 +224,10 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       //isi halaman daftar kartu pesanan
       //isi halaman: loading, error, kosong, atau daftar kartu pesanan
       body: _isiHalaman(),
+
+      //isi halaman: kolom pencarian di atas, daftar pesanan di bawahnya
+      body: Column(
+        children: 
 
       //button plus dibawah
       floatingActionButton: FloatingActionButton(
