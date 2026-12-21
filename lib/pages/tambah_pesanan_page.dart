@@ -47,17 +47,31 @@ int get totalBayar {
 // buttom simpan
 Future<void> _simpanPesanan() async {
     // Validasi pelanggan, layanan, dan berat wajib diisi
-    final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
     if (pelangganTerpilih == null ||
         layananTerpilih == null ||
         beratController.text.trim().isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Isi pelanggan, layanan, dan berat dulu ya')),
+        const SnackBar(
+          content: Text('lengkapi pelanggan, layanan, dan berat dulu ya'),
+       ),
       );
       return;
     }
     
+    //berat dibaca dari form,koma diubah menjadi titik
+    //agar 3,5 dan 3.5 sama sama terbaca
+    final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
+    try{
+      
+       // Mencari id pelanggan dan id layanan dari nama yang dipilih
+      final pelangganId = await DatabaseHelper.instance
+          .cariAtauBuatPelanggan(pelangganTerpilih!);
+      final layananId = await DatabaseHelper.instance.cariAtauBuatLayanan(
+        layananTerpilih!,
+        daftarLayanan[layananTerpilih] ?? 0,
+      );
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Pesanan berhasil disimpan')),
     );
