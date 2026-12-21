@@ -223,13 +223,16 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
 
       //button plus dibawah
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-        Navigator.push(
+        onPressed: () async{
+        // Buka halaman tambah pesanan, lalu setelah kembali
+        // daftarnya dimuat ulang supaya pesanan baru langsung muncul
+        await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => const TambahPesananPage()
         ),
         );
+        _muatPesanan();
       },
       backgroundColor: const Color(0xFFF48FB1), // pink lembut
         foregroundColor: Colors.white,
