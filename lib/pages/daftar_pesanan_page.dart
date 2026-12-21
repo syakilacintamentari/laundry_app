@@ -86,35 +86,6 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     }
   }
 
-  static const List<Pesanan> daftarPesanan = [
-    Pesanan(
-      namaPelanggan: 'sari',
-      layanan: 'Cuci Setrika',
-      beratKg: 3.5,
-      totalBayar: 28000,
-      statusCucian: 'Dicuci',
-      statusBayar: 'Belum Bayar',
-      catatanIsi: '5 baju,3 celana,1 mukena',
-    ),
-    Pesanan(
-      namaPelanggan: 'Pak RT',
-      layanan: 'Cuci Kering',
-      beratKg: 2.0,
-      totalBayar: 12000,
-      statusCucian: 'Selesai',
-      statusBayar: 'Lunas',
-      catatanIsi: '4 kaos, 2 celana pendek',
-    ),
-     Pesanan(
-      namaPelanggan: 'Mbak Dewi',
-      layanan: 'Cuci Setrika',
-      beratKg: 4.2,
-      totalBayar: 33600,
-      statusCucian: 'Diterima',
-      statusBayar: 'Belum Bayar',
-      catatanIsi: '6 baju kerja, 1 rok',
-    ),
-  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
