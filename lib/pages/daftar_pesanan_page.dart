@@ -306,6 +306,14 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       );
     }
 
+    // Pesanan disaring berdasarkan kata kunci nama pelanggan
+    // Huruf besar dan kecil dianggap sama supaya pencarian tidak kaku
+    final hasilCari = daftarPesanan.where((pesanan) {
+      return pesanan.namaPelanggan
+          .toLowerCase()
+          .contains(kataKunci.toLowerCase());
+    }).toList();
+    
      // Keadaan normal: tampilkan daftar kartu pesanan
     return ListView.builder(
       padding: const EdgeInsets.all(16),
