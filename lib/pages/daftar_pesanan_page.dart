@@ -150,6 +150,15 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
         ),
       );
     }
+
+      // Keadaan kosong: belum ada pesanan tersimpan
+    if (daftarPesanan.isEmpty) {
+      return const Center(
+        child: Text('Belum ada pesanan, yuk tambah pesanan pertama'),
+      );
+    }
+
+    
 }
 //=============================================================
 //kartu pesanan
