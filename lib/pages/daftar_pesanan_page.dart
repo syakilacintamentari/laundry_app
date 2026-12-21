@@ -133,6 +133,23 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
     if (sedangMemuat) {
       return const Center(child: CircularProgressIndicator());
     }
+
+    // Keadaan error: database gagal dibaca, ada tombol coba lagi
+    if (pesanError != null) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(pesanError!),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: _muatPesanan,
+              child: const Text('Coba Lagi'),
+            ),
+          ],
+        ),
+      );
+    }
 }
 //=============================================================
 //kartu pesanan
