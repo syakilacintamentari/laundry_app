@@ -83,3 +83,20 @@ class DatabaseHelper {
     final db = await instance.database;
     return await db.insert('pesanan', dataPesanan);
   }
+
+  // -----------------------------------------------------------
+  // MENGAMBIL SEMUA PESANAN
+  // Pesanan diambil beserta nama pelanggan dan nama layanan
+  // dengan menggabungkan tiga tabel, yang terbaru di atas.
+  Future<List<Map<String, dynamic>>> ambilSemuaPesanan() async {
+    final db = await instance.database;
+    return await db.rawQuery('''
+      SELECT pesanan.*, pelanggan.nama AS namaPelanggan,
+             layanan.namaLayanan AS namaLayanan
+      FROM pesanan
+      JOIN pelanggan ON pesanan.pelangganId = pelanggan.id
+      JOIN layanan ON pesanan.layananId = layanan.id
+      ORDER BY pesanan.id DESC
+    ''');
+  }
+}
