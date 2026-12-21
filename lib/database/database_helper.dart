@@ -31,3 +31,17 @@ class DatabaseHelper {
     final path = join(dbPath, filePath);
     return await openDatabase(path, version: 1, onCreate: _createDB);
   }
+
+  // -----------------------------------------------------------
+  // MEMBUAT TABEL
+  // Dipanggil sekali saat database pertama kali dibuat.
+  Future _createDB(Database db, int version) async {
+    // Tabel pelanggan: id, nama, nomor HP, dan alamat
+    await db.execute('''
+      CREATE TABLE pelanggan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama TEXT NOT NULL,
+        noHp TEXT NOT NULL,
+        alamat TEXT
+      )
+    ''');
