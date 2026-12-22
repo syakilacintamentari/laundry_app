@@ -196,6 +196,18 @@ class _KartuRekap extends StatelessWidget {
 
   const _KartuRekap({required this.judul, required this.isi});
 
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3E5F5),
+        borderRadius: BorderRadius.circular(12),
+         ),
+          ),
+  }
+}
+
 
 
 
