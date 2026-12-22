@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+
+//warna
+const warnaUngu = Color(0xFF653DA7);
+const warnaPink = Color(0xFFA43073);
+const warnaUnguMuda = Color(0xFFEBDCFF);
+const warnaPinkMuda = Color(0xFFFFD8E7);
+
+class LayananPage extends StatefulWidget{
+  const LayananPage({super.key});
+
+  @override
+  State<LayananPage> createState() => _LayananPageState();
+
+}
+class _LayananPageState extends State<LayananPage>
+{
+  //kata yang di ketik di kolom pencarian
+  String KataKunci ='';
+
+  //Data layanan contoh, nanti diganti dari database
+  final List<Map<String, String>> daftarLayanan = [
+     {
+      'nama': 'Cuci Kering',
+      'harga': 'Rp6.000',
+      'satuan': 'per kg',
+      'estimasi': 'Selesai 2 hari',
+    },
+    {
+      'nama': 'Cuci Setrika',
+      'harga': 'Rp8.000',
+      'satuan': 'per kg',
+      'estimasi': 'Selesai 2 hari',
+    },
+    {
+      'nama': 'Setrika Saja',
+      'harga': 'Rp5.000',
+      'satuan': 'per kg',
+      'estimasi': 'Selesai 1 hari',
+    },
+    {
+      'nama': 'Cuci Ekspres',
+      'harga': 'Rp10.000',
+      'satuan': 'per kg',
+      'estimasi': 'Selesai 1 hari',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context){
+    //layanan yang namanya cocok dengan kata pencarian
+    final hasilCari = daftarLayanan.where((layanan)
+    {
+      return layanan['nama']!
+      .toLowerCase()
+      .contains(KataKunci.toLowerCase());
+    }).toList();
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+
+      //bagian atas: tombol kembali dan judul halaman
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: warnaUngu,
+        elevation: 0,
+        title: const Text(
+          'Data Layanan',
+          style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+      ),
+
+      //Isi halaman
+      body: Padding(padding: const EdgeInsetsGeometry.all(20),
+      child: Column(
+        children: [
+          //kolom pencarian layanan
+          TextField(
+            decoration: InputDecoration(
+              hintText: 'Cari Layanan',
+              prefixIcon: const Icon(Icons.search, color: warnaPink),
+              filled: true,
+              fillColor: const Color(0xFFFFF1F7),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+            onChanged: (nilai){
+              setState(() {
+                KataKunci = nilai;
+              });
+            },
+          ),
+          const SizedBox(height: 20),
+          //daftar kartu layanan
+          Expanded(child: hasilCari.isEmpty? const Center(
+            child: Text('Layanan tidak ditemukan'),
+          )
+          : ListView.builder(itemCount: hasilCari.length,
+          itemBuilder: (context, index) {
+            final layanan = hasilCari[index];
+
+            //satu kartu layanan
+            return Container(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF1F7),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                children: [
+                  //lingkaran ikon mesin cuci
+                  const CircleAvatar(
+                    backgroundColor: warnaPinkMuda,
+                    child: Icon(Icons.local_laundry_service, color: warnaPink,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  //nama layanan, harga, dan estimasi selesai
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(layanan['nama']!, style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text('${layanan['harga']} ${layanan['satuan']}', style: const TextStyle(
+                        color: warnaPink,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      ),
+                      Text(layanan['estimasi']!, style: TextStyle(color: Colors.black54,
+                      ),
+                      ),
+                    ],
+                  ),
+                  ),
+
+                  //tombol ubah layanan
+                  IconButton(onPressed: () {},
+                  icon: const Icon(Icons.edit,
+                  color: warnaUngu,
+                  ),
+                  ),
+
+                  //tombol hapus layanan
+                  IconButton(onPressed: () {}, icon: const Icon(Icons.delete, color: warnaPink,
+                  ),
+                  ),
+                ],
+              ),
+            );
+          },
+          ),
+          ),
+        ],
+      ),
+      ),
+
+      //tombol tambah layanan di pojok kanan bawah
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {}, 
+        backgroundColor: warnaPink,
+      foregroundColor: Colors.white,
+      child: const Icon(Icons.add),
+      ),
+    );
+  }
+}

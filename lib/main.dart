@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:laundryku/pages/beranda_page.dart';
+import 'pages/login_page.dart';
+import 'pages/beranda_page.dart';
 import 'pages/daftar_pesanan_page.dart';
 
 void main() {
@@ -31,7 +34,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-     home: const DaftarPesananPage(),
+      home: const BerandaPage(),
     );
   }
 }
@@ -47,7 +50,6 @@ class MyHomePage extends StatefulWidget {
   // case the title) provided by the parent (in this case the App widget) and
   // used by the build method of the State. Fields in a Widget subclass are
   // always marked "final".
-
   final String title;
 
   @override

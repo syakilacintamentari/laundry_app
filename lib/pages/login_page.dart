@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+
+class LoginPage extends StatefulWidget{
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() =>
+  _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage>
+{
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('LaundryKu'),
+        backgroundColor: const Color(0xFF7B2FF7),
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('LaundryKu',
+            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF7B2FF7),
+            ),
+            ),
+            const Text('Kelola laundry jadi mudah'),
+            const SizedBox(height: 24),
+            TextField(
+              decoration: InputDecoration(
+                hintText: 'Username',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              obscureText: true,
+              decoration: InputDecoration(
+                hintText: 'Password',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12)
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+            child: ElevatedButton(onPressed: () {},
+            style: ElevatedButton.styleFrom( backgroundColor: const Color(0xFFF72585),
+            foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+            
+            child: const Text('Masuk'),
+            ),
+        ),
+          ],
+        ),
+    ),
+    );
+  }
+}
