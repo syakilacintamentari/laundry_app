@@ -220,7 +220,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
         title:const Text('Daftar Pesanan'),
         backgroundColor: const Color(0xFFB388ff),
         foregroundColor: Colors.white,
-        
+
          // Tombol membuka halaman rekap
         actions: [
           IconButton(
@@ -236,9 +236,6 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
       ),
 
       //isi halaman daftar kartu pesanan
-      //isi halaman: loading, error, kosong, atau daftar kartu pesanan
-      fix(pesanan): hapus body ganda daftar pesanan
-
       //isi halaman: kolom pencarian di atas, daftar pesanan di bawahnya
       body: Column(
         children: [
