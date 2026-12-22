@@ -169,6 +169,10 @@ class _RekapPageState extends State<RekapPage> {
         ),
         const SizedBox(height: 8),
 
+        // Keadaan kosong: semua pesanan sudah lunas
+        if (belumBayar.isEmpty)
+          const Text('Semua pesanan sudah lunas, kerja bagus'),
+
 
 
 
