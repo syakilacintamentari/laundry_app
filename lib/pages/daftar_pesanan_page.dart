@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'tambah_pesanan_page.dart';
 import '../database/database_helper.dart';
+import 'rekap_page.dart';
 
 //=================================================================
 // data pesanan laundry
@@ -219,6 +220,19 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
         title:const Text('Daftar Pesanan'),
         backgroundColor: const Color(0xFFB388ff),
         foregroundColor: Colors.white,
+        
+         // Tombol membuka halaman rekap
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.assessment),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const RekapPage()),
+              );
+            },
+          ),
+        ],
       ),
 
       //isi halaman daftar kartu pesanan
