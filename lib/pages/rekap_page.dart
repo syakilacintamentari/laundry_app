@@ -20,4 +20,8 @@ class _RekapPageState extends State<RekapPage> {
 
   // Semua pesanan yang dibaca dari database
   List<Map<String, dynamic>> semuaPesanan = [];
+
+   // Penanda halaman masih mengambil data dari database
+  bool sedangMemuat = true;
+
 }
