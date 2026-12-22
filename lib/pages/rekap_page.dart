@@ -78,6 +78,11 @@ class _RekapPageState extends State<RekapPage> {
     final hariIni =
         '${sekarang.year}-${sekarang.month.toString().padLeft(2, '0')}-${sekarang.day.toString().padLeft(2, '0')}';
 
+        // Pendapatan hari ini: pesanan Lunas yang masuk hari ini
+    int pendapatanHariIni = 0;
+
+    // Pendapatan bulan ini: pesanan Lunas yang masuk bulan ini
+    int pendapatanBulanIni = 0;
 
 
 
