@@ -24,4 +24,15 @@ class _RekapPageState extends State<RekapPage> {
    // Penanda halaman masih mengambil data dari database
   bool sedangMemuat = true;
 
+  // Pesan error kalau database gagal dibaca
+  String? pesanError;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Saat halaman pertama dibuka, langsung ambil data dari database
+    _muatRekap();
+  }
+
 }
