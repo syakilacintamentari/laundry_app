@@ -69,6 +69,16 @@ class _RekapPageState extends State<RekapPage> {
     return 'Rp$buffer';
   }
 
+  @override
+  Widget build(BuildContext context) {
+    // Tanggal hari ini dalam format tahun-bulan-tanggal,
+    // contoh: 2026-12-21. Tanggal masuk pesanan disimpan
+    // dengan format yang sama di awal teksnya.
+    final sekarang = DateTime.now();
+    final hariIni =
+        '${sekarang.year}-${sekarang.month.toString().padLeft(2, '0')}-${sekarang.day.toString().padLeft(2, '0')}';
+
+
 
 
 }
