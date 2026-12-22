@@ -117,6 +117,14 @@ class _RekapPageState extends State<RekapPage> {
     );
   }
 
+  // Memilih tampilan berdasarkan keadaan data:
+  // masih loading, error, atau rekapnya
+  Widget _isiHalaman(
+    int pendapatanHariIni,
+    int pendapatanBulanIni,
+    List<Map<String, dynamic>> belumBayar,
+  )
+
 
 
 }
