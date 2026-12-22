@@ -223,7 +223,7 @@ class _DaftarPesananPageState extends State<DaftarPesananPage> {
 
       //isi halaman daftar kartu pesanan
       //isi halaman: loading, error, kosong, atau daftar kartu pesanan
-      body: _isiHalaman(),
+      fix(pesanan): hapus body ganda daftar pesanan
 
       //isi halaman: kolom pencarian di atas, daftar pesanan di bawahnya
       body: Column(
