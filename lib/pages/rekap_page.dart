@@ -141,5 +141,26 @@ class _RekapPageState extends State<RekapPage> {
       padding: const EdgeInsets.all(16),
       children: [
 
+        // Kartu pendapatan hari ini
+        _KartuRekap(
+          judul: 'Pendapatan Hari Ini',
+          isi: _formatRupiah(pendapatanHariIni),
+        ),
+        const SizedBox(height: 12),
+
+        // Kartu pendapatan bulan ini
+        _KartuRekap(
+          judul: 'Pendapatan Bulan Ini',
+          isi: _formatRupiah(pendapatanBulanIni),
+        ),
+        const SizedBox(height: 12),
+
+        // Kartu jumlah pesanan yang belum bayar
+        _KartuRekap(
+          judul: 'Pesanan Belum Bayar',
+          isi: '${belumBayar.length} pesanan',
+        ),
+        const SizedBox(height: 24),
+
 
 
