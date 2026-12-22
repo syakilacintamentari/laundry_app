@@ -35,4 +35,25 @@ class _RekapPageState extends State<RekapPage> {
     _muatRekap();
   }
 
+  // Mengambil semua pesanan dari database untuk dihitung rekapnya
+  Future<void> _muatRekap() async {
+    try {
+      final hasil = await DatabaseHelper.instance.ambilSemuaPesanan();
+
+      if (!mounted) return;
+
+      setState(() {
+        semuaPesanan = hasil;
+        sedangMemuat = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        sedangMemuat = false;
+        pesanError = 'Gagal membaca data rekap';
+      });
+    }
+  }
+
 }
