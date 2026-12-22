@@ -15,3 +15,9 @@ class RekapPage extends StatefulWidget {
   @override
   State<RekapPage> createState() => _RekapPageState();
 }
+
+class _RekapPageState extends State<RekapPage> {
+
+  // Semua pesanan yang dibaca dari database
+  List<Map<String, dynamic>> semuaPesanan = [];
+}
