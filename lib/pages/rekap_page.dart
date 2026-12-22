@@ -204,7 +204,22 @@ class _KartuRekap extends StatelessWidget {
         color: const Color(0xFFF3E5F5),
         borderRadius: BorderRadius.circular(12),
          ),
+         child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(judul, style: const TextStyle(color: Colors.black54)),
+          const SizedBox(height: 4),
+          Text(
+            isi,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF7B1FA2),
           ),
+        ),
+      ],
+     ),
+    );
   }
 }
 
