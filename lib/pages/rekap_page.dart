@@ -189,6 +189,14 @@ class _RekapPageState extends State<RekapPage> {
   }
 }
 
+// Kartu sederhana untuk satu angka rekap
+class _KartuRekap extends StatelessWidget {
+  final String judul;
+  final String isi;
+
+  const _KartuRekap({required this.judul, required this.isi});
+
+
 
 
 
