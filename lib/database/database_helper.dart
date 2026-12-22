@@ -168,4 +168,81 @@ class DatabaseHelper {
       whereArgs: [id],
     );
   }
+
+//---------------------------------------------------------------------
+//MENGAMBIL SEMUA PELANGGAN
+//Semua pelanggan diambil dari tabel, urut nama A sampai Z.
+Future<List<Map<String, dynamic>>>ambilSemuaPelanggan() async{
+  final db = await instance.database;
+  return await db.query('pelanggan', orderBy: 'nama ASC');
+}
+
+//---------------------------------------------------------------------------------
+//MENAMBAH PELANGGAN BARU
+//Nama, nomor HP, dan alamat dimasukkan ke tabel pelanggan.
+Future<int> tambahPelanggan(Map<String, dynamic> data) async{
+  final db = await instance.database;
+  return await db.insert('pelanggan', data);
+}
+
+//---------------------------------------------------------------------
+//MENGUBAH PELANGGAN
+//Data pelanggan diubah berdasarkan id-nya.
+Future<int> ubahPelanggan(int id, Map<String, dynamic> data) async{
+  final db = await instance.database;
+  return await db.update('pelanggan', data, where: 'id = ?', whereArgs: [id],
+  );
+}
+
+//-------------------------------------------------------------------------
+//MENGHAPUS PELANGGAN
+//Baris pelanggan dihapus berdasarkan id-nya.
+Future<int> hapusPelanggan(int id) async{
+  final db = await instance.database;
+
+  return await db.delete(
+    'pelanggan',
+    where: 'id = ?',
+    whereArgs: [id],
+  );
+}
+
+//-------------------------------------------------------------------------------
+//MENGAMBIL SEMUA LAYANAN
+//Semua layanan diambil dari tabel, urut nama A sampai Z.
+Future<List<Map<String, dynamic>>>ambilSemuaLayanan() async{
+  final db = await instance.database;
+  return await db.query('layanan', orderBy: 'namaLayanan ASC');
+}
+
+//-----------------------------------------------------------------------------
+//MENAMBAH LAYANAN BARU
+//Nama layanan, harga per kg, dan estimasi selesai
+//dimasukkan ke tabel layanan
+Future<int> tambahLayanan(Map<String, dynamic> data) async{
+  final db = await instance.database;
+  return await db.insert('layanan', data);
+}
+
+//----------------------------------------------------------------------------------
+//MENGUBAH LAYANAN
+//Data layanan diubah berdasarkan id-nya.
+Future<int> ubahLayanan(int id, Map<String, dynamic> data) async{
+  final db = await instance.database;
+
+  return await db.update('layanan', data, where: 'id = ?', whereArgs: [id],
+  );
+}
+
+//---------------------------------------------------------------------------------------
+//MENGHAPUS LAYANAN
+//Baris layanan dihapus berdasarkan id-nya.
+Future<int> hapusLayanan(int id) async{
+  final db = await instance.database;
+  return await db.delete(
+    'layanan',
+    where: 'id = ?',
+    whereArgs: [id],
+  );
+}
 }
