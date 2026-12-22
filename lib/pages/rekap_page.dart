@@ -173,6 +173,22 @@ class _RekapPageState extends State<RekapPage> {
         if (belumBayar.isEmpty)
           const Text('Semua pesanan sudah lunas, kerja bagus'),
 
+          // Daftar nama pelanggan yang belum bayar beserta totalnya
+        for (final pesanan in belumBayar)
+          ListTile(
+            leading: const Icon(Icons.receipt_long, color: Color(0xFF7B1FA2)),
+            title: Text(pesanan['namaPelanggan'] as String),
+            subtitle: Text(pesanan['namaLayanan'] as String),
+            trailing: Text(
+              _formatRupiah(pesanan['totalBayar'] as int),
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 
 
 
