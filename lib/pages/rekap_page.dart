@@ -136,5 +136,10 @@ class _RekapPageState extends State<RekapPage> {
       return Center(child: Text(pesanError!));
     }
 
+     // Keadaan normal: tampilkan rekapnya
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+
 
 
