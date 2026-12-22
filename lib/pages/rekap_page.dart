@@ -103,6 +103,20 @@ class _RekapPageState extends State<RekapPage> {
       }
     }
 
+    return Scaffold(
+      backgroundColor: Colors.white,
+
+      // Bilah aplikasi di atas halaman
+      appBar: AppBar(
+        title: const Text('Rekap'),
+        backgroundColor: const Color(0xFFB388FF),
+        foregroundColor: Colors.white,
+      ),
+
+      body: _isiHalaman(pendapatanHariIni, pendapatanBulanIni, belumBayar),
+    );
+  }
+
 
 
 }
