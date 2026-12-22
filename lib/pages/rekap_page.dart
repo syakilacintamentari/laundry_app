@@ -125,6 +125,16 @@ class _RekapPageState extends State<RekapPage> {
     List<Map<String, dynamic>> belumBayar,
   )
 
+  {
+    // Keadaan loading: data masih diambil dari database
+    if (sedangMemuat) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    // Keadaan error: database gagal dibaca
+    if (pesanError != null) {
+      return Center(child: Text(pesanError!));
+    }
 
 
-}
+
