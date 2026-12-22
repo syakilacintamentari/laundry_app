@@ -84,6 +84,25 @@ class _RekapPageState extends State<RekapPage> {
     // Pendapatan bulan ini: pesanan Lunas yang masuk bulan ini
     int pendapatanBulanIni = 0;
 
+    // Daftar pesanan yang belum bayar
+    final belumBayar = <Map<String, dynamic>>[];
+
+    for (final pesanan in semuaPesanan) {
+      final tanggalMasuk = pesanan['tanggalMasuk'] as String;
+      final totalBayar = pesanan['totalBayar'] as int;
+
+      if (pesanan['statusPembayaran'] == 'Lunas') {
+        if (tanggalMasuk.startsWith(hariIni)) {
+          pendapatanHariIni += totalBayar;
+        }
+        if (tanggalMasuk.startsWith(bulanIni)) {
+          pendapatanBulanIni += totalBayar;
+        }
+      } else {
+        belumBayar.add(pesanan);
+      }
+    }
+
 
 
 }
