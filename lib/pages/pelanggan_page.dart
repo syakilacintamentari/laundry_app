@@ -291,7 +291,9 @@ class _PelangganPageState extends State<PelangganPage>{
     ),
 
     //tombol tambah pelanggan di pojok kanan bawah
-    floatingActionButton:  FloatingActionButton(onPressed: () {},
+    floatingActionButton:  FloatingActionButton(onPressed: () {
+      tampilkanFormPelanggan();
+    },
     backgroundColor: warnaPink,
     foregroundColor: Colors.white,
     child: const Icon(Icons.add),
