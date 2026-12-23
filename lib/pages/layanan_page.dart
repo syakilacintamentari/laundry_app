@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../database/database_helper.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -17,9 +18,10 @@ class _LayananPageState extends State<LayananPage>
 {
   //kata yang di ketik di kolom pencarian
   String KataKunci ='';
+  bool lagiMemuat = true;
 
   //Data layanan contoh, nanti diganti dari database
-  final List<Map<String, String>> daftarLayanan = [
+  List<Map<String, dynamic>> daftarLayanan = [
      {
       'nama': 'Cuci Kering',
       'harga': 'Rp6.000',
