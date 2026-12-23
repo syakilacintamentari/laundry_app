@@ -20,33 +20,8 @@ class _LayananPageState extends State<LayananPage>
   String KataKunci ='';
   bool lagiMemuat = true;
 
-  //Data layanan contoh, nanti diganti dari database
-  List<Map<String, dynamic>> daftarLayanan = [
-     {
-      'nama': 'Cuci Kering',
-      'harga': 'Rp6.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 2 hari',
-    },
-    {
-      'nama': 'Cuci Setrika',
-      'harga': 'Rp8.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 2 hari',
-    },
-    {
-      'nama': 'Setrika Saja',
-      'harga': 'Rp5.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 1 hari',
-    },
-    {
-      'nama': 'Cuci Ekspres',
-      'harga': 'Rp10.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 1 hari',
-    },
-  ];
+   //Daftar layanan dari database
+  List<Map<String, dynamic>> daftarLayanan = [];
 
   @override
   Widget build(BuildContext context){
