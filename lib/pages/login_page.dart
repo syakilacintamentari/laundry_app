@@ -13,7 +13,7 @@ class _LoginPageState extends State<LoginPage>
     // Penampung tulisan username dan password yang diketik pengguna
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  
+
   @override
   Widget build(BuildContext context){
     return Scaffold(
@@ -35,6 +35,9 @@ class _LoginPageState extends State<LoginPage>
             const Text('Kelola laundry jadi mudah'),
             const SizedBox(height: 24),
             TextField(
+
+              // Tulisan username diambil dari controller ini
+              controller: usernameController,
               decoration: InputDecoration(
                 hintText: 'Username',
                 border: OutlineInputBorder(
@@ -44,6 +47,9 @@ class _LoginPageState extends State<LoginPage>
             ),
             const SizedBox(height: 16),
             TextField(
+              
+              // Tulisan password diambil dari controller ini
+              controller: passwordController,
               obscureText: true,
               decoration: InputDecoration(
                 hintText: 'Password',
