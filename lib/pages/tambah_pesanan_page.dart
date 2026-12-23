@@ -141,6 +141,20 @@ Future<void> _simpanPesanan() async {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+                    // Pesan saat pilihan pelanggan dan layanan dimuat
+          if (sedangMemuatPilihan)
+            const Text('Memuat pilihan pelanggan dan layanan...'),
+
+          // Pesan kalau data pelanggan atau layanan masih kosong
+          if (!sedangMemuatPilihan &&
+              (pelangganDariDatabase.isEmpty ||
+                  layananDariDatabase.isEmpty))
+            const Text(
+              'Tambahkan data pelanggan dan layanan dulu ya',
+            ),
+
+          const SizedBox(height: 16),
+
            // Pilihan pelanggan
           DropdownButtonFormField<int>(
             decoration: const InputDecoration(
