@@ -23,6 +23,9 @@ class _TambahPesananPageState extends State<TambahPesananPage> {
 String? pelangganTerpilih;
 int? pelangganIdTerpilih;
 String? layananTerpilih;
+int? layananIdTerpilih;
+int hargaLayananTerpilih = 0;
+
 final TextEditingController beratController = TextEditingController();
 final TextEditingController catatanController = TextEditingController();
 
@@ -174,24 +177,28 @@ Future<void> _simpanPesanan() async {
           const SizedBox(height: 16),
 
           // Pilihan layanan beserta harganya
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<int>(
             decoration: const InputDecoration(
               labelText: 'Layanan',
               border: OutlineInputBorder(),
             ),
-            value: layananTerpilih,
-            items: daftarLayanan.entries
+            value: layananIdTerpilih,
+            items: layananDariDatabase
                 .map(
-                  (layanan) => DropdownMenuItem(
-                    value: layanan.key,
+                  (layanan) => DropdownMenuItem<int>(
+                    value: layanan['id'] as int,
                     child: Text(
-                      '${layanan.key} - ${_formatRupiah(layanan.value)}/kg',
+                      '${layanan['namaLayanan']} - ${_formatRupiah(layanan['hargaPerKg'] as int)}/kg',
                     ),
                   ),
                 )
                 .toList(),
             onChanged: (nilai) {
-              setState(() => layananTerpilih = nilai);
+              setState(() {
+                layananIdTerpilih = nilai;
+                hargaLayananTerpilih = layananDariDatabase
+                    .firstWhere((layanan) => layanan['id'] == nilai)['hargaPerKg'] as int;
+              });
             },
           ),
           const SizedBox(height: 16),
