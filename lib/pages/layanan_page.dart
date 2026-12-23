@@ -38,6 +38,18 @@ class _LayananPageState extends State<LayananPage>
     });
   }
   }
+  
+   //Form tambah atau ubah layanan
+  //Kalau layanan kosong artinya tambah baru
+  //Kalau ada isinya artinya ubah data lama
+  void tampilkanFormLayanan({Map<String, dynamic>? layanan}) {
+    final namaController =
+        TextEditingController(text: layanan?['namaLayanan'] ?? '');
+    final hargaController = TextEditingController(
+        text: layanan == null ? '' : layanan['hargaPerKg'].toString());
+    final estimasiController =
+        TextEditingController(text: layanan?['estimasiSelesai'] ?? '');
+
     @override
   Widget build(BuildContext context){
     //layanan yang namanya cocok dengan kata pencarian
