@@ -243,15 +243,15 @@ class _PelangganPageState extends State<PelangganPage>{
                   //Nama, nomor HP, alamat pelanggan
                   Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(pelanggan['nama']!,
+                    children: [Text(pelanggan['nama'].toString(),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(pelanggan['noHp']!),
-                  Text(pelanggan['alamat']!,
+                  Text(pelanggan['noHp'].toString()),
+                  Text(pelanggan['alamat'].toString(),
 
                   style: const TextStyle(
                     color: Colors.black54,
@@ -291,6 +291,7 @@ class _PelangganPageState extends State<PelangganPage>{
     ),
 
     //tombol tambah pelanggan di pojok kanan bawah
+    
     floatingActionButton:  FloatingActionButton(onPressed: () {
       tampilkanFormPelanggan();
     },
