@@ -37,7 +37,6 @@ class _LayananPageState extends State<LayananPage>
       lagiMemuat = false;
     });
   }
-  }
   
    //Form tambah atau ubah layanan
   //Kalau layanan kosong artinya tambah baru
@@ -160,7 +159,7 @@ class _LayananPageState extends State<LayananPage>
     //layanan yang namanya cocok dengan kata pencarian
     final hasilCari = daftarLayanan.where((layanan)
     {
-      return layanan['nama'].toString()
+      return layanan['namaLayanan'].toString()
       .toLowerCase()
       .contains(KataKunci.toLowerCase());
     }).toList();
@@ -231,18 +230,18 @@ class _LayananPageState extends State<LayananPage>
                   Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(layanan['nama']!, style: const TextStyle(
+                      Text(layanan['namaLayanan'].toString(), style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
                       ),
                       const SizedBox(height: 4),
-                      Text('${layanan['harga']} ${layanan['satuan']}', style: const TextStyle(
+                      Text('Rp${layanan['hargaPerKg']}/kg', style: const TextStyle(
                         color: warnaPink,
                         fontWeight: FontWeight.bold,
                       ),
                       ),
-                      Text(layanan['estimasi']!, style: TextStyle(color: Colors.black54,
+                      Text((layanan['estimasiSelesai']??'').toString(), style: TextStyle(color: Colors.black54,
                       ),
                       ),
                     ],
@@ -250,14 +249,17 @@ class _LayananPageState extends State<LayananPage>
                   ),
 
                   //tombol ubah layanan
-                  IconButton(onPressed: () {},
+                  IconButton(onPressed: () {tampilkanFormLayanan(layanan: layanan);
+                  },
                   icon: const Icon(Icons.edit,
                   color: warnaUngu,
                   ),
                   ),
 
                   //tombol hapus layanan
-                  IconButton(onPressed: () {}, icon: const Icon(Icons.delete, color: warnaPink,
+                  IconButton(onPressed: () {
+                    konfirmasiHapusLayanan(layanan);
+                  }, icon: const Icon(Icons.delete, color: warnaPink,
                   ),
                   ),
                 ],
@@ -272,7 +274,8 @@ class _LayananPageState extends State<LayananPage>
 
       //tombol tambah layanan di pojok kanan bawah
       floatingActionButton: FloatingActionButton(
-        onPressed: () {}, 
+        onPressed: () {tampilkanFormLayanan();
+        }, 
         backgroundColor: warnaPink,
       foregroundColor: Colors.white,
       child: const Icon(Icons.add),
