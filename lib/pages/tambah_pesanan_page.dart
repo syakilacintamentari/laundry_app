@@ -21,6 +21,7 @@ class _TambahPesananPageState extends State<TambahPesananPage> {
 
 // pilihan dan isi form
 String? pelangganTerpilih;
+int? pelangganIdTerpilih;
 String? layananTerpilih;
 final TextEditingController beratController = TextEditingController();
 final TextEditingController catatanController = TextEditingController();
@@ -154,17 +155,20 @@ Future<void> _simpanPesanan() async {
         padding: const EdgeInsets.all(16),
         children: [
            // Pilihan pelanggan
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<int>(
             decoration: const InputDecoration(
               labelText: 'Pelanggan',
               border: OutlineInputBorder(),
             ),
-            value: pelangganTerpilih,
-            items: daftarPelanggan
-                .map((nama) => DropdownMenuItem(value: nama, child: Text(nama)))
+            value: pelangganIdTerpilih,
+            items: pelangganDariDatabase
+                .map((pelanggan) => DropdownMenuItem<int>(
+                      value: pelanggan['id'] as int,
+                      child: Text(pelanggan['nama'] as String),
+                    ))
                 .toList(),
             onChanged: (nilai) {
-              setState(() => pelangganTerpilih = nilai);
+              setState(() => pelangganIdTerpilih = nilai);
             },
           ),
           const SizedBox(height: 16),
