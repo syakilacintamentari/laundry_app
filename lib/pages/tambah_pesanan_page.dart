@@ -62,7 +62,8 @@ final TextEditingController catatanController = TextEditingController();
 
 // menghitung total bayar otomatis
 int get totalBayar {
-    final harga = daftarLayanan[layananTerpilih] ?? 0;
+    final harga = hargaLayananTerpilih;
+    
     //final berat = double.tryParse(beratController.text) ?? 0;
      final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0; //agar bisa membaca koma
     return (berat * harga).round();
