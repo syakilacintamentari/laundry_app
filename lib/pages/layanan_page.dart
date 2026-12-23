@@ -57,8 +57,31 @@ class _LayananPageState extends State<LayananPage>
           title: Text(
             layanan == null ? 'Tambah Layanan' : 'Ubah Layanan',
           ),
+
+           //Isi form: nama layanan, harga per kg, estimasi selesai
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: namaController,
+                decoration: const InputDecoration(labelText: 'Nama Layanan'),
+              ),
+              TextField(
+                controller: hargaController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Harga per Kg'),
+              ),
+              TextField(
+                controller: estimasiController,
+                decoration:
+                    const InputDecoration(labelText: 'Estimasi Selesai'),
+              ),
+            ],
+          ),
         )
       }
+
+      
         
 
     @override
