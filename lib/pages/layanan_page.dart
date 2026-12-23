@@ -49,6 +49,17 @@ class _LayananPageState extends State<LayananPage>
         text: layanan == null ? '' : layanan['hargaPerKg'].toString());
     final estimasiController =
         TextEditingController(text: layanan?['estimasiSelesai'] ?? '');
+        showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          //Judul form
+          title: Text(
+            layanan == null ? 'Tambah Layanan' : 'Ubah Layanan',
+          ),
+        )
+      }
+        
 
     @override
   Widget build(BuildContext context){
