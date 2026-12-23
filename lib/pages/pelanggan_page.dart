@@ -81,6 +81,13 @@ class _PelangganPageState extends State<PelangganPage>{
             ],
           ),
 
+          actions: [
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+
   @override
   Widget build(BuildContext context)
   {
