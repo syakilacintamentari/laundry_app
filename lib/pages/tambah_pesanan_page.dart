@@ -100,19 +100,11 @@ Future<void> _simpanPesanan() async {
     final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
     try{
 
-       // Mencari id pelanggan dan id layanan dari nama yang dipilih
-      final pelangganId = await DatabaseHelper.instance
-          .cariAtauBuatPelanggan(pelangganTerpilih!);
-      final layananId = await DatabaseHelper.instance.cariAtauBuatLayanan(
-        layananTerpilih!,
-        daftarLayanan[layananTerpilih] ?? 0,
-      );
-
         // Menyimpan pesanan baru ke tabel pesanan
       // Status awalnya Diterima dan Belum Bayar
       await DatabaseHelper.instance.simpanPesanan({
-        'pelangganId': pelangganId,
-        'layananId': layananId,
+        'pelangganId': pelangganIdTerpilih,
+        'layananId': layananIdTerpilih,
         'beratKg': berat,
         'catatanIsi': catatanController.text.trim(),
         'totalBayar': totalBayar,
