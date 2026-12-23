@@ -63,7 +63,37 @@ class _LoginPageState extends State<LoginPage>
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-            child: ElevatedButton(onPressed: () {},
+            child: ElevatedButton(onPressed: () {
+              // Ambil tulisan username dan password dari controller
+              final username = usernameController.text;
+              final password = passwordController.text;
+
+              // Cek apakah username dan password sesuai
+              if (username == 'admin' && password == 'admin') {
+
+                // Jika sesuai, pindah ke halaman BerandaPage
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const BerandaPage()),
+                );
+              } else {
+                
+                // Jika tidak sesuai, tampilkan pesan error
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Login Gagal'),
+                    content: const Text('Username atau password salah.'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('OK'),
+                      ),
+                    ],
+                  ),
+                );
+              }
+            },
             style: ElevatedButton.styleFrom( backgroundColor: const Color(0xFFF72585),
             foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16),
             ),
