@@ -47,7 +47,7 @@ class BerandaPage extends StatelessWidget{
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Text('Laundryku',
+                const Text('LaundryKu',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,

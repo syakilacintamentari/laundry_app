@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../database/database_helper.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -17,26 +18,160 @@ class _PelangganPageState extends State<PelangganPage>{
   //kata yang diketik di kolom pencarian
   String kataKunci = '';
 
-  //Data pelanggan contoh, nanti diganti dari database
-  final List<Map<String, String>> daftarPelanggan = [
-    {
-    'nama' : 'Syakila',
-    'noHp' : '085860126459',
-    'alamat' : 'Jl. Anggrek No.10',
-    },
-    {
-      'nama' : 'Cinta',
-      'noHp' : '085559117036',
-      'alamat' : 'Jl. Melati No.7',
-    }
-  ];
+  //Daftar pelanggan dari data base
+  List<Map<String, dynamic>> daftarPelanggan = [];
+
+  //penanda halaman masih mengambil data
+  bool lagiMemuat = true;
+
+  @override
+  void initState(){
+    super.initState();
+    //ambil data pelanggan begitu halaman dibuka
+    ambilDataPelanggan();
+  }
+
+  //mengambil semua pelanggan dari database
+  Future<void> ambilDataPelanggan() async{
+    final data = await DatabaseHelper.instance.ambilSemuaPelanggan();
+    setState(() {
+        daftarPelanggan = data;
+        lagiMemuat = false;
+    });
+  }
+
+  //Form tambah atau ubah pelanggan
+  //Kalau pelanggan kosong artinya tambah baru
+  //Kalau ada isinya artinya ubah data lama
+  void tampilkanFormPelanggan({Map<String, dynamic>? pelanggan}) {
+    final namaController =
+        TextEditingController(text: pelanggan?['nama'] ?? '');
+    final noHpController =
+        TextEditingController(text: pelanggan?['noHp'] ?? '');
+    final alamatController =
+        TextEditingController(text: pelanggan?['alamat'] ?? '');
+
+        showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+
+          //Judul form
+          title: Text(
+            pelanggan == null ? 'Tambah Pelanggan' : 'Ubah Pelanggan',
+          ),
+
+          //Isi form: nama, nomor HP, alamat
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: namaController,
+                decoration: const InputDecoration(labelText: 'Nama'),
+              ),
+              TextField(
+                controller: noHpController,
+                keyboardType: TextInputType.phone,
+                decoration: const InputDecoration(labelText: 'Nomor HP'),
+              ),
+              TextField(
+                controller: alamatController,
+                decoration: const InputDecoration(labelText: 'Alamat'),
+              ),
+            ],
+          ),
+
+          actions: [
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+
+             //Tombol simpan
+            ElevatedButton(
+              onPressed: () async {
+
+                 //Nama dan nomor HP wajib diisi
+                if (namaController.text.trim().isEmpty ||
+                    noHpController.text.trim().isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Nama dan nomor HP wajib diisi'),
+                    ),
+
+                     );
+                  return;
+                }
+
+                final data = {
+                  'nama': namaController.text.trim(),
+                  'noHp': noHpController.text.trim(),
+                  'alamat': alamatController.text.trim(),
+                };
+
+                 if (pelanggan == null) {
+
+                  //Simpan pelanggan baru ke database
+                  await DatabaseHelper.instance.tambahPelanggan(data);
+                } else {
+
+                  //Ubah pelanggan lama di database
+                  await DatabaseHelper.instance
+                      .ubahPelanggan(pelanggan['id'] as int, data);
+                }
+
+                if (context.mounted) Navigator.pop(context);
+
+                //Ambil ulang data supaya daftar langsung berubah
+                ambilDataPelanggan();
+              },
+              child: const Text('Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  //Konfirmasi sebelum menghapus pelanggan
+  void konfirmasiHapusPelanggan(Map<String, dynamic> pelanggan) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Hapus Pelanggan'),
+          content: Text('Hapus pelanggan ${pelanggan['nama']}?'),
+          actions: [
+
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+
+            //Tombol hapus
+            ElevatedButton(
+              onPressed: () async {
+                await DatabaseHelper.instance
+                    .hapusPelanggan(pelanggan['id'] as int);
+                if (context.mounted) Navigator.pop(context);
+                ambilDataPelanggan();
+              },
+              child: const Text('Hapus'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context)
   {
     //pelanggan yang namanya cocok sama kata pencarian
     final hasilCari = daftarPelanggan.where((pelanggan){
-      return pelanggan['nama']!
+      return pelanggan['nama'].toString()
       .toLowerCase()
       .contains(kataKunci.toLowerCase());
     }).toList();
@@ -108,15 +243,15 @@ class _PelangganPageState extends State<PelangganPage>{
                   //Nama, nomor HP, alamat pelanggan
                   Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(pelanggan['nama']!,
+                    children: [Text(pelanggan['nama'].toString(),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(pelanggan['noHp']!),
-                  Text(pelanggan['alamat']!,
+                  Text(pelanggan['noHp'].toString()),
+                  Text(pelanggan['alamat'].toString(),
 
                   style: const TextStyle(
                     color: Colors.black54,
@@ -128,13 +263,18 @@ class _PelangganPageState extends State<PelangganPage>{
 
                   //tombol ubah pelanggan
                   IconButton(
-                    onPressed: () {},
+                  onPressed: () {
+                  tampilkanFormPelanggan(pelanggan: pelanggan);
+                    },
                     icon: const Icon(Icons.edit,
                     color: warnaUngu,
                     ),
                   ),
+
                   //Tombol hapus pelanggan
-                  IconButton(onPressed: () {},
+                  IconButton(onPressed: () {
+                  konfirmasiHapusPelanggan(pelanggan);
+                  },
                   icon: const Icon(
                     Icons.delete,
                     color: warnaPink,
@@ -151,7 +291,10 @@ class _PelangganPageState extends State<PelangganPage>{
     ),
 
     //tombol tambah pelanggan di pojok kanan bawah
-    floatingActionButton:  FloatingActionButton(onPressed: () {},
+    
+    floatingActionButton:  FloatingActionButton(onPressed: () {
+      tampilkanFormPelanggan();
+    },
     backgroundColor: warnaPink,
     foregroundColor: Colors.white,
     child: const Icon(Icons.add),

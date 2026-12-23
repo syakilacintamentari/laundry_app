@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../database/database_helper.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -17,41 +18,148 @@ class _LayananPageState extends State<LayananPage>
 {
   //kata yang di ketik di kolom pencarian
   String KataKunci ='';
+  bool lagiMemuat = true;
 
-  //Data layanan contoh, nanti diganti dari database
-  final List<Map<String, String>> daftarLayanan = [
-     {
-      'nama': 'Cuci Kering',
-      'harga': 'Rp6.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 2 hari',
-    },
-    {
-      'nama': 'Cuci Setrika',
-      'harga': 'Rp8.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 2 hari',
-    },
-    {
-      'nama': 'Setrika Saja',
-      'harga': 'Rp5.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 1 hari',
-    },
-    {
-      'nama': 'Cuci Ekspres',
-      'harga': 'Rp10.000',
-      'satuan': 'per kg',
-      'estimasi': 'Selesai 1 hari',
-    },
-  ];
+   //Daftar layanan dari database
+  List<Map<String, dynamic>> daftarLayanan = [];
 
   @override
+  void initState() {
+    super.initState();
+    //Ambil data layanan begitu halaman dibuka
+    ambilDataLayanan();
+  }
+  //Mengambil semua layanan dari database
+  Future<void> ambilDataLayanan() async {
+    final data = await DatabaseHelper.instance.ambilSemuaLayanan();
+    setState(() {
+      daftarLayanan = data;
+      lagiMemuat = false;
+    });
+  }
+  
+   //Form tambah atau ubah layanan
+  //Kalau layanan kosong artinya tambah baru
+  //Kalau ada isinya artinya ubah data lama
+  void tampilkanFormLayanan({Map<String, dynamic>? layanan}) {
+    final namaController =
+        TextEditingController(text: layanan?['namaLayanan'] ?? '');
+    final hargaController = TextEditingController(
+        text: layanan == null ? '' : layanan['hargaPerKg'].toString());
+    final estimasiController =
+        TextEditingController(text: layanan?['estimasiSelesai'] ?? '');
+        showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          //Judul form
+          title: Text(
+            layanan == null ? 'Tambah Layanan' : 'Ubah Layanan',
+          ),
+
+           //Isi form: nama layanan, harga per kg, estimasi selesai
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: namaController,
+                decoration: const InputDecoration(labelText: 'Nama Layanan'),
+              ),
+              TextField(
+                controller: hargaController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Harga per Kg'),
+              ),
+              TextField(
+                controller: estimasiController,
+                decoration:
+                    const InputDecoration(labelText: 'Estimasi Selesai'),
+              ),
+            ],
+          ),
+          actions: [
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+            //Tombol simpan
+            ElevatedButton(
+              onPressed: () async {
+                //Nama layanan dan harga wajib diisi
+                final harga = int.tryParse(hargaController.text.trim());
+                if (namaController.text.trim().isEmpty || harga == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content:
+                          Text('Nama layanan dan harga wajib diisi angka'),
+                    ),
+                     );
+                  return;
+                }
+
+                final data = {
+                  'namaLayanan': namaController.text.trim(),
+                  'hargaPerKg': harga,
+                  'estimasiSelesai': estimasiController.text.trim(),
+                };
+               if (layanan == null) {
+                  //Simpan layanan baru ke database
+                  await DatabaseHelper.instance.tambahLayanan(data);
+                } else {
+                  //Ubah layanan lama di database
+                  await DatabaseHelper.instance
+                      .ubahLayanan(layanan['id'] as int, data);
+                }
+
+                if (context.mounted) Navigator.pop(context);
+                //Ambil ulang data supaya daftar langsung berubah
+                ambilDataLayanan();
+              },
+              child: const Text('Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  //Konfirmasi sebelum menghapus layanan
+  void konfirmasiHapusLayanan(Map<String, dynamic> layanan) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Hapus Layanan'),
+          content: Text('Hapus layanan ${layanan['namaLayanan']}?'),
+          actions: [
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+            //Tombol hapus
+            ElevatedButton(
+              onPressed: () async {
+                await DatabaseHelper.instance
+                    .hapusLayanan(layanan['id'] as int);
+                if (context.mounted) Navigator.pop(context);
+                ambilDataLayanan();
+              },
+              child: const Text('Hapus'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+    @override
   Widget build(BuildContext context){
     //layanan yang namanya cocok dengan kata pencarian
     final hasilCari = daftarLayanan.where((layanan)
     {
-      return layanan['nama']!
+      return layanan['namaLayanan'].toString()
       .toLowerCase()
       .contains(KataKunci.toLowerCase());
     }).toList();
@@ -122,18 +230,18 @@ class _LayananPageState extends State<LayananPage>
                   Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(layanan['nama']!, style: const TextStyle(
+                      Text(layanan['namaLayanan'].toString(), style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
                       ),
                       const SizedBox(height: 4),
-                      Text('${layanan['harga']} ${layanan['satuan']}', style: const TextStyle(
+                      Text('Rp${layanan['hargaPerKg']}/kg', style: const TextStyle(
                         color: warnaPink,
                         fontWeight: FontWeight.bold,
                       ),
                       ),
-                      Text(layanan['estimasi']!, style: TextStyle(color: Colors.black54,
+                      Text((layanan['estimasiSelesai']??'').toString(), style: TextStyle(color: Colors.black54,
                       ),
                       ),
                     ],
@@ -141,14 +249,17 @@ class _LayananPageState extends State<LayananPage>
                   ),
 
                   //tombol ubah layanan
-                  IconButton(onPressed: () {},
+                  IconButton(onPressed: () {tampilkanFormLayanan(layanan: layanan);
+                  },
                   icon: const Icon(Icons.edit,
                   color: warnaUngu,
                   ),
                   ),
 
                   //tombol hapus layanan
-                  IconButton(onPressed: () {}, icon: const Icon(Icons.delete, color: warnaPink,
+                  IconButton(onPressed: () {
+                    konfirmasiHapusLayanan(layanan);
+                  }, icon: const Icon(Icons.delete, color: warnaPink,
                   ),
                   ),
                 ],
@@ -163,7 +274,8 @@ class _LayananPageState extends State<LayananPage>
 
       //tombol tambah layanan di pojok kanan bawah
       floatingActionButton: FloatingActionButton(
-        onPressed: () {}, 
+        onPressed: () {tampilkanFormLayanan();
+        }, 
         backgroundColor: warnaPink,
       foregroundColor: Colors.white,
       child: const Icon(Icons.add),
