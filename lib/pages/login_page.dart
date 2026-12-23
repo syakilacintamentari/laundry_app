@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'beranda_page.dart';
 
 class LoginPage extends StatefulWidget{
   const LoginPage({super.key});
@@ -10,6 +11,9 @@ class LoginPage extends StatefulWidget{
 
 class _LoginPageState extends State<LoginPage>
 {
+  //pembaca isi kolom username dan password
+  final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
   @override
   Widget build(BuildContext context){
     return Scaffold(
@@ -31,6 +35,7 @@ class _LoginPageState extends State<LoginPage>
             const Text('Kelola laundry jadi mudah'),
             const SizedBox(height: 24),
             TextField(
+              controller: usernameController,
               decoration: InputDecoration(
                 hintText: 'Username',
                 border: OutlineInputBorder(
@@ -40,6 +45,7 @@ class _LoginPageState extends State<LoginPage>
             ),
             const SizedBox(height: 16),
             TextField(
+              controller: passwordController,
               obscureText: true,
               decoration: InputDecoration(
                 hintText: 'Password',
@@ -51,7 +57,27 @@ class _LoginPageState extends State<LoginPage>
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-            child: ElevatedButton(onPressed: () {},
+            child: ElevatedButton(onPressed: () {
+              //username dan password wajib diisi
+              if (usernameController.text.trim().isEmpty || passwordController.text.trim().isEmpty){
+                ScaffoldMessenger.of( context).showSnackBar(const SnackBar(content: Text('Username dan password wajib diisi'),
+                ),
+                );
+                return;
+              }
+
+              //akun demo untuk masuk sebagai admin
+              if(usernameController.text.trim()=='admin'&& passwordController.text=='admin123'){
+                //pindah ke beranda, halaman login ditutup
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> const BerandaPage(),
+                ),
+                );
+              }else{
+                ScaffoldMessenger.of( context).showSnackBar(const SnackBar(content: Text('Username atau password salah'),
+                ),
+                );
+              }
+            },
             style: ElevatedButton.styleFrom( backgroundColor: const Color(0xFFF72585),
             foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16),
             ),
