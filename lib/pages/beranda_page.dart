@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'pelanggan_page.dart';
 //halaman tujuan ke menu layanan
 import 'layanan_page.dart';
-//halaman tujuan ke menu pesanan dan rekap
+// Halaman tujuan ke menu Pesanan dan Rekap
 import 'daftar_pesanan_page.dart';
 import 'rekap_page.dart';
+// Halaman tujuan setelah logout
+import 'login_page.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -64,6 +66,21 @@ class BerandaPage extends StatelessWidget{
                   ),
                   child: const Text('Admin', style: TextStyle(color: warnaPink),
                   ),
+                ),
+
+                                const SizedBox(width: 8),
+                // Tombol logout, kembali ke halaman Login
+                IconButton(
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginPage(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.logout, color: warnaPink),
+                  tooltip: 'Logout',
                 ),
               ],
             ),
@@ -158,11 +175,15 @@ class BerandaPage extends StatelessWidget{
                   warnaKotakIkon: warnaUnguMuda,
                   warnaIkon: warnaUngu,
                   onTap: (){
+
+                    // Klik menu Pesanan pindah ke halaman Daftar Pesanan
                     Navigator.push(
-                      context, MaterialPageRoute(
-                        builder: (context)=>const DaftarPesananPage())
-                        );
-                  },
+                    context,
+                    MaterialPageRoute(
+                    builder: (context)=> const DaftarPesananPage(),
+                    ),
+                  );
+                },
                 ),
                 ),
                 const SizedBox(width: 16),
@@ -173,10 +194,15 @@ class BerandaPage extends StatelessWidget{
                   warnaKartu: warnaKartuPink,
                   warnaKotakIkon: warnaPinkMuda,
                   warnaIkon: warnaPink,
-                  onTap: () {Navigator.push(
-                    context, MaterialPageRoute(
-                      builder: (context)=>const DaftarPesananPage())
-                      );
+                  onTap: () {
+
+                     // Klik menu Pesanan pindah ke halaman Daftar Pesanan
+                    Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                    builder: (context)=> const DaftarPesananPage(),
+                    ),
+                  );
                   },
                 ),
                 ),
@@ -187,10 +213,14 @@ class BerandaPage extends StatelessWidget{
             //kartu rekap yang lebar di bawah
             InkWell(
               onTap:() {
+
+                // Klik menu Rekap pindah ke halaman Rekap
                 Navigator.push(
-                  context, MaterialPageRoute(
-                    builder: (context) => const RekapPage())
-                    );
+                  context,
+                  MaterialPageRoute(
+                    builder: (context)=> const RekapPage(),
+                  ),
+                );
               },
               borderRadius: BorderRadius.circular(24),
               child: Container(
