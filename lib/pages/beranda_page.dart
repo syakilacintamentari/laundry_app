@@ -67,6 +67,21 @@ class BerandaPage extends StatelessWidget{
                   child: const Text('Admin', style: TextStyle(color: warnaPink),
                   ),
                 ),
+
+                                const SizedBox(width: 8),
+                // Tombol logout, kembali ke halaman Login
+                IconButton(
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginPage(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.logout, color: warnaPink),
+                  tooltip: 'Logout',
+                ),
               ],
             ),
             const SizedBox(height: 28),
