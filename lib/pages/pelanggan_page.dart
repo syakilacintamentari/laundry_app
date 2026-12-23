@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../database/database_helper.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -17,26 +18,45 @@ class _PelangganPageState extends State<PelangganPage>{
   //kata yang diketik di kolom pencarian
   String kataKunci = '';
 
-  //Data pelanggan contoh, nanti diganti dari database
-  final List<Map<String, String>> daftarPelanggan = [
-    {
-    'nama' : 'Syakila',
-    'noHp' : '085860126459',
-    'alamat' : 'Jl. Anggrek No.10',
-    },
-    {
-      'nama' : 'Cinta',
-      'noHp' : '085559117036',
-      'alamat' : 'Jl. Melati No.7',
-    }
-  ];
+  //Daftar pelanggan dari data base
+  List<Map<String, dynamic>> daftarPelanggan = [];
+
+  //penanda halaman masih mengambil data
+  bool lagiMemuat = true;
+
+  @override
+  void initState(){
+    super.initState();
+    //ambil data pelanggan begitu halaman dibuka
+    ambilDataPelanggan();
+  }
+
+  //mengambil semua pelanggan dari database
+  Future<void> ambilDataPelanggan() async{
+    final data = await DatabaseHelper.instance.ambilSemuaPelanggan();
+    setState(() {
+        daftarPelanggan = data;
+        lagiMemuat = false;
+    });
+  }
+
+  //Form tambah atau ubah pelanggan
+  //Kalau pelanggan kosong artinya tambah baru
+  //Kalau ada isinya artinya ubah data lama
+  void tampilkanFormPelanggan({Map<String, dynamic>? pelanggan}) {
+    final namaController =
+        TextEditingController(text: pelanggan?['nama'] ?? '');
+    final noHpController =
+        TextEditingController(text: pelanggan?['noHp'] ?? '');
+    final alamatController =
+        TextEditingController(text: pelanggan?['alamat'] ?? '');
 
   @override
   Widget build(BuildContext context)
   {
     //pelanggan yang namanya cocok sama kata pencarian
     final hasilCari = daftarPelanggan.where((pelanggan){
-      return pelanggan['nama']!
+      return pelanggan['nama'].toString()
       .toLowerCase()
       .contains(kataKunci.toLowerCase());
     }).toList();
