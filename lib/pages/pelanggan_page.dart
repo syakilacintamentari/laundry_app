@@ -263,11 +263,14 @@ class _PelangganPageState extends State<PelangganPage>{
 
                   //tombol ubah pelanggan
                   IconButton(
-                    onPressed: () {},
+                  onPressed: () {
+                  tampilkanFormPelanggan(pelanggan: pelanggan);
+                    },
                     icon: const Icon(Icons.edit,
                     color: warnaUngu,
                     ),
                   ),
+
                   //Tombol hapus pelanggan
                   IconButton(onPressed: () {},
                   icon: const Icon(
