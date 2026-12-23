@@ -12,22 +12,49 @@ class TambahPesananPage extends StatefulWidget {
 
 class _TambahPesananPageState extends State<TambahPesananPage> {
 
-  // data pilihan
-  final List<String> daftarPelanggan = ['Sari', 'Pak RT', 'Mbak Dewi'];
-  final Map<String, int> daftarLayanan = {
-    'Cuci Kering': 6000,
-    'Cuci Setrika': 8000,
-  };
-
 // pilihan dan isi form
-String? pelangganTerpilih;
-String? layananTerpilih;
+int? pelangganIdTerpilih;
+int? layananIdTerpilih;
+int hargaLayananTerpilih = 0;
+
 final TextEditingController beratController = TextEditingController();
 final TextEditingController catatanController = TextEditingController();
 
+  // Data pelanggan dan layanan yang diambil dari database
+  List<Map<String, dynamic>> pelangganDariDatabase = [];
+  List<Map<String, dynamic>> layananDariDatabase = [];
+
+  // Penanda pilihan masih dimuat dari database
+  bool sedangMemuatPilihan = true;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Ambil pilihan pelanggan dan layanan saat halaman dibuka
+    _ambilPilihanDariDatabase();
+  }
+
+  // Mengambil semua pelanggan dan layanan dari database
+  Future<void> _ambilPilihanDariDatabase() async {
+    final pelanggan =
+        await DatabaseHelper.instance.ambilSemuaPelanggan();
+    final layanan =
+        await DatabaseHelper.instance.ambilSemuaLayanan();
+
+    if (!mounted) return;
+
+    setState(() {
+      pelangganDariDatabase = pelanggan;
+      layananDariDatabase = layanan;
+      sedangMemuatPilihan = false;
+    });
+  }
+
 // menghitung total bayar otomatis
 int get totalBayar {
-    final harga = daftarLayanan[layananTerpilih] ?? 0;
+    final harga = hargaLayananTerpilih;
+
     //final berat = double.tryParse(beratController.text) ?? 0;
      final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0; //agar bisa membaca koma
     return (berat * harga).round();
@@ -47,8 +74,8 @@ int get totalBayar {
 // buttom simpan
 Future<void> _simpanPesanan() async {
     // Validasi pelanggan, layanan, dan berat wajib diisi
-    if (pelangganTerpilih == null ||
-        layananTerpilih == null ||
+    if (pelangganIdTerpilih == null ||
+        layananIdTerpilih == null ||
         beratController.text.trim().isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -64,19 +91,11 @@ Future<void> _simpanPesanan() async {
     final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0;
     try{
 
-       // Mencari id pelanggan dan id layanan dari nama yang dipilih
-      final pelangganId = await DatabaseHelper.instance
-          .cariAtauBuatPelanggan(pelangganTerpilih!);
-      final layananId = await DatabaseHelper.instance.cariAtauBuatLayanan(
-        layananTerpilih!,
-        daftarLayanan[layananTerpilih] ?? 0,
-      );
-
         // Menyimpan pesanan baru ke tabel pesanan
       // Status awalnya Diterima dan Belum Bayar
       await DatabaseHelper.instance.simpanPesanan({
-        'pelangganId': pelangganId,
-        'layananId': layananId,
+        'pelangganId': pelangganIdTerpilih,
+        'layananId': layananIdTerpilih,
         'beratKg': berat,
         'catatanIsi': catatanController.text.trim(),
         'totalBayar': totalBayar,
@@ -122,41 +141,62 @@ Future<void> _simpanPesanan() async {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+                    // Pesan saat pilihan pelanggan dan layanan dimuat
+          if (sedangMemuatPilihan)
+            const Text('Memuat pilihan pelanggan dan layanan...'),
+
+          // Pesan kalau data pelanggan atau layanan masih kosong
+          if (!sedangMemuatPilihan &&
+              (pelangganDariDatabase.isEmpty ||
+                  layananDariDatabase.isEmpty))
+            const Text(
+              'Tambahkan data pelanggan dan layanan dulu ya',
+            ),
+
+          const SizedBox(height: 16),
+
            // Pilihan pelanggan
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<int>(
             decoration: const InputDecoration(
               labelText: 'Pelanggan',
               border: OutlineInputBorder(),
             ),
-            value: pelangganTerpilih,
-            items: daftarPelanggan
-                .map((nama) => DropdownMenuItem(value: nama, child: Text(nama)))
+            value: pelangganIdTerpilih,
+            items: pelangganDariDatabase
+                .map((pelanggan) => DropdownMenuItem<int>(
+                      value: pelanggan['id'] as int,
+                      child: Text(pelanggan['nama'] as String),
+                    ))
                 .toList(),
             onChanged: (nilai) {
-              setState(() => pelangganTerpilih = nilai);
+              setState(() => pelangganIdTerpilih = nilai);
             },
           ),
           const SizedBox(height: 16),
 
           // Pilihan layanan beserta harganya
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<int>(
             decoration: const InputDecoration(
               labelText: 'Layanan',
               border: OutlineInputBorder(),
             ),
-            value: layananTerpilih,
-            items: daftarLayanan.entries
+            value: layananIdTerpilih,
+            items: layananDariDatabase
                 .map(
-                  (layanan) => DropdownMenuItem(
-                    value: layanan.key,
+                  (layanan) => DropdownMenuItem<int>(
+                    value: layanan['id'] as int,
                     child: Text(
-                      '${layanan.key} - ${_formatRupiah(layanan.value)}/kg',
+                      '${layanan['namaLayanan']} - ${_formatRupiah(layanan['hargaPerKg'] as int)}/kg',
                     ),
                   ),
                 )
                 .toList(),
             onChanged: (nilai) {
-              setState(() => layananTerpilih = nilai);
+              setState(() {
+                layananIdTerpilih = nilai;
+                hargaLayananTerpilih = layananDariDatabase
+                    .firstWhere((layanan) => layanan['id'] == nilai)['hargaPerKg'] as int;
+              });
             },
           ),
           const SizedBox(height: 16),
