@@ -10,6 +10,10 @@ class LoginPage extends StatefulWidget{
 
 class _LoginPageState extends State<LoginPage>
 {
+    // Penampung tulisan username dan password yang diketik pengguna
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  
   @override
   Widget build(BuildContext context){
     return Scaffold(
