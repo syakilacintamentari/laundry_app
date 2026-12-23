@@ -110,6 +110,30 @@ class _PelangganPageState extends State<PelangganPage>{
                   'alamat': alamatController.text.trim(),
                 };
 
+                 if (pelanggan == null) {
+
+                  //Simpan pelanggan baru ke database
+                  await DatabaseHelper.instance.tambahPelanggan(data);
+                } else {
+
+                  //Ubah pelanggan lama di database
+                  await DatabaseHelper.instance
+                      .ubahPelanggan(pelanggan['id'] as int, data);
+                }
+
+                if (context.mounted) Navigator.pop(context);
+                
+                //Ambil ulang data supaya daftar langsung berubah
+                ambilDataPelanggan();
+              },
+              child: const Text('Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context)
   {
