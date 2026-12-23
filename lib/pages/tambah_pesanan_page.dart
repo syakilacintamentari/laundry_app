@@ -63,7 +63,7 @@ final TextEditingController catatanController = TextEditingController();
 // menghitung total bayar otomatis
 int get totalBayar {
     final harga = hargaLayananTerpilih;
-    
+
     //final berat = double.tryParse(beratController.text) ?? 0;
      final berat = double.tryParse(beratController.text.replaceAll(',', '.')) ?? 0; //agar bisa membaca koma
     return (berat * harga).round();
@@ -83,8 +83,8 @@ int get totalBayar {
 // buttom simpan
 Future<void> _simpanPesanan() async {
     // Validasi pelanggan, layanan, dan berat wajib diisi
-    if (pelangganTerpilih == null ||
-        layananTerpilih == null ||
+    if (pelangganIdTerpilih == null ||
+        layananIdTerpilih == null ||
         beratController.text.trim().isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
