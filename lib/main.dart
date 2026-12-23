@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:laundryku/pages/beranda_page.dart';
 import 'pages/login_page.dart';
-import 'pages/beranda_page.dart';
-import 'pages/daftar_pesanan_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -34,7 +31,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const BerandaPage(),
+      home: const LoginPage(),
     );
   }
 }
