@@ -43,7 +43,7 @@ class _LayananPageState extends State<LayananPage>
     //layanan yang namanya cocok dengan kata pencarian
     final hasilCari = daftarLayanan.where((layanan)
     {
-      return layanan['nama']!
+      return layanan['nama'].toString()
       .toLowerCase()
       .contains(KataKunci.toLowerCase());
     }).toList();
