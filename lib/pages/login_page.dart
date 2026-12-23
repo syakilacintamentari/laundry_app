@@ -68,6 +68,14 @@ class _LoginPageState extends State<LoginPage>
               final username = usernameController.text;
               final password = passwordController.text;
 
+               // Kalau kolom masih kosong, tampilkan pesan
+              if (username.isEmpty || password.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Isi username dan password dulu ya')),
+                );
+                return;
+              }
+
               // Cek apakah username dan password sesuai
               if (username == 'admin' && password == 'admin') {
 
@@ -77,7 +85,7 @@ class _LoginPageState extends State<LoginPage>
                   MaterialPageRoute(builder: (context) => const BerandaPage()),
                 );
               } else {
-                
+
                 // Jika tidak sesuai, tampilkan pesan error
                 showDialog(
                   context: context,
