@@ -6,6 +6,8 @@ import 'layanan_page.dart';
 // Halaman tujuan ke menu Pesanan dan Rekap
 import 'daftar_pesanan_page.dart';
 import 'rekap_page.dart';
+// Halaman tujuan setelah logout
+import 'login_page.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
