@@ -51,6 +51,16 @@ class _PelangganPageState extends State<PelangganPage>{
     final alamatController =
         TextEditingController(text: pelanggan?['alamat'] ?? '');
 
+        showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          
+          //Judul form
+          title: Text(
+            pelanggan == null ? 'Tambah Pelanggan' : 'Ubah Pelanggan',
+          ),
+
   @override
   Widget build(BuildContext context)
   {
