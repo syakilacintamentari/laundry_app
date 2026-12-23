@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'pelanggan_page.dart';
 //halaman tujuan ke menu layanan
 import 'layanan_page.dart';
+// Halaman tujuan ke menu Pesanan dan Rekap
+import 'daftar_pesanan_page.dart';
+import 'rekap_page.dart';
 
 //warna
 const warnaUngu = Color(0xFF653DA7);
@@ -154,7 +157,16 @@ class BerandaPage extends StatelessWidget{
                   warnaKartu: warnaKartuUngu,
                   warnaKotakIkon: warnaUnguMuda,
                   warnaIkon: warnaUngu,
-                  onTap: (){},
+                  onTap: (){
+
+                    // Klik menu Pesanan pindah ke halaman Daftar Pesanan
+                    Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                    builder: (context)=> const DaftarPesananPage(),
+                    ),
+                  );
+                },
                 ),
                 ),
                 const SizedBox(width: 16),
@@ -165,7 +177,16 @@ class BerandaPage extends StatelessWidget{
                   warnaKartu: warnaKartuPink,
                   warnaKotakIkon: warnaPinkMuda,
                   warnaIkon: warnaPink,
-                  onTap: () {},
+                  onTap: () {
+
+                     // Klik menu Pesanan pindah ke halaman Daftar Pesanan
+                    Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                    builder: (context)=> const DaftarPesananPage(),
+                    ),
+                  );
+                  },
                 ),
                 ),
               ],
@@ -174,7 +195,16 @@ class BerandaPage extends StatelessWidget{
             const SizedBox(height: 16),
             //kartu rekap yang lebar di bawah
             InkWell(
-              onTap:() {},
+              onTap:() {
+
+                // Klik menu Rekap pindah ke halaman Rekap
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context)=> const RekapPage(),
+                  ),
+                );
+              },
               borderRadius: BorderRadius.circular(24),
               child: Container(
                 padding: const EdgeInsets.all(20),
