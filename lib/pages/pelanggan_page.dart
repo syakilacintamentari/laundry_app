@@ -55,10 +55,30 @@ class _PelangganPageState extends State<PelangganPage>{
       context: context,
       builder: (context) {
         return AlertDialog(
-          
+
           //Judul form
           title: Text(
             pelanggan == null ? 'Tambah Pelanggan' : 'Ubah Pelanggan',
+          ),
+
+          //Isi form: nama, nomor HP, alamat
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: namaController,
+                decoration: const InputDecoration(labelText: 'Nama'),
+              ),
+              TextField(
+                controller: noHpController,
+                keyboardType: TextInputType.phone,
+                decoration: const InputDecoration(labelText: 'Nomor HP'),
+              ),
+              TextField(
+                controller: alamatController,
+                decoration: const InputDecoration(labelText: 'Alamat'),
+              ),
+            ],
           ),
 
   @override
