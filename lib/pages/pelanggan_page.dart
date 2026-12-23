@@ -142,6 +142,13 @@ class _PelangganPageState extends State<PelangganPage>{
         return AlertDialog(
           title: const Text('Hapus Pelanggan'),
           content: Text('Hapus pelanggan ${pelanggan['nama']}?'),
+          actions: [
+            
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
 
   @override
   Widget build(BuildContext context)
