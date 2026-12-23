@@ -95,8 +95,17 @@ class _LayananPageState extends State<LayananPage>
                       content:
                           Text('Nama layanan dan harga wajib diisi angka'),
                     ),
+                     );
+                  return;
+                }
 
-                    
+                final data = {
+                  'namaLayanan': namaController.text.trim(),
+                  'hargaPerKg': harga,
+                  'estimasiSelesai': estimasiController.text.trim(),
+                };
+
+
         )
       }
 
