@@ -91,13 +91,24 @@ class _PelangganPageState extends State<PelangganPage>{
              //Tombol simpan
             ElevatedButton(
               onPressed: () async {
-                
+
+                 //Nama dan nomor HP wajib diisi
                 if (namaController.text.trim().isEmpty ||
                     noHpController.text.trim().isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Nama dan nomor HP wajib diisi'),
                     ),
+
+                     );
+                  return;
+                }
+
+                final data = {
+                  'nama': namaController.text.trim(),
+                  'noHp': noHpController.text.trim(),
+                  'alamat': alamatController.text.trim(),
+                };
 
   @override
   Widget build(BuildContext context)
