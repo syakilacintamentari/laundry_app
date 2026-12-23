@@ -143,12 +143,28 @@ class _PelangganPageState extends State<PelangganPage>{
           title: const Text('Hapus Pelanggan'),
           content: Text('Hapus pelanggan ${pelanggan['nama']}?'),
           actions: [
-            
+
             //Tombol batal
             TextButton(
               onPressed: () => Navigator.pop(context),
               child: const Text('Batal'),
             ),
+
+            //Tombol hapus
+            ElevatedButton(
+              onPressed: () async {
+                await DatabaseHelper.instance
+                    .hapusPelanggan(pelanggan['id'] as int);
+                if (context.mounted) Navigator.pop(context);
+                ambilDataPelanggan();
+              },
+              child: const Text('Hapus'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context)
