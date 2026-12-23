@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+// Halaman tujuan setelah login berhasil
+import 'beranda_page.dart';
 
 class LoginPage extends StatefulWidget{
   const LoginPage({super.key});
@@ -47,7 +49,7 @@ class _LoginPageState extends State<LoginPage>
             ),
             const SizedBox(height: 16),
             TextField(
-              
+
               // Tulisan password diambil dari controller ini
               controller: passwordController,
               obscureText: true,
