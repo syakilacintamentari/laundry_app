@@ -25,6 +25,37 @@ String? layananTerpilih;
 final TextEditingController beratController = TextEditingController();
 final TextEditingController catatanController = TextEditingController();
 
+  // Data pelanggan dan layanan yang diambil dari database
+  List<Map<String, dynamic>> pelangganDariDatabase = [];
+  List<Map<String, dynamic>> layananDariDatabase = [];
+
+  // Penanda pilihan masih dimuat dari database
+  bool sedangMemuatPilihan = true;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Ambil pilihan pelanggan dan layanan saat halaman dibuka
+    _ambilPilihanDariDatabase();
+  }
+
+  // Mengambil semua pelanggan dan layanan dari database
+  Future<void> _ambilPilihanDariDatabase() async {
+    final pelanggan =
+        await DatabaseHelper.instance.ambilSemuaPelanggan();
+    final layanan =
+        await DatabaseHelper.instance.ambilSemuaLayanan();
+
+    if (!mounted) return;
+
+    setState(() {
+      pelangganDariDatabase = pelanggan;
+      layananDariDatabase = layanan;
+      sedangMemuatPilihan = false;
+    });
+  }
+
 // menghitung total bayar otomatis
 int get totalBayar {
     final harga = daftarLayanan[layananTerpilih] ?? 0;
