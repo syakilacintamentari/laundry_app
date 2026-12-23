@@ -104,13 +104,26 @@ class _LayananPageState extends State<LayananPage>
                   'hargaPerKg': harga,
                   'estimasiSelesai': estimasiController.text.trim(),
                 };
+               if (layanan == null) {
+                  //Simpan layanan baru ke database
+                  await DatabaseHelper.instance.tambahLayanan(data);
+                } else {
+                  //Ubah layanan lama di database
+                  await DatabaseHelper.instance
+                      .ubahLayanan(layanan['id'] as int, data);
+                }
 
-
-        )
-      }
-
-      
-        
+                if (context.mounted) Navigator.pop(context);
+                //Ambil ulang data supaya daftar langsung berubah
+                ambilDataLayanan();
+              },
+              child: const Text('Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
     @override
   Widget build(BuildContext context){
