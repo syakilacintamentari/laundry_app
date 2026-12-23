@@ -78,6 +78,25 @@ class _LayananPageState extends State<LayananPage>
               ),
             ],
           ),
+          actions: [
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+            //Tombol simpan
+            ElevatedButton(
+              onPressed: () async {
+                //Nama layanan dan harga wajib diisi
+                final harga = int.tryParse(hargaController.text.trim());
+                if (namaController.text.trim().isEmpty || harga == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content:
+                          Text('Nama layanan dan harga wajib diisi angka'),
+                    ),
+
+                    
         )
       }
 
