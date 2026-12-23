@@ -125,6 +125,36 @@ class _LayananPageState extends State<LayananPage>
     );
   }
 
+  //Konfirmasi sebelum menghapus layanan
+  void konfirmasiHapusLayanan(Map<String, dynamic> layanan) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Hapus Layanan'),
+          content: Text('Hapus layanan ${layanan['namaLayanan']}?'),
+          actions: [
+            //Tombol batal
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Batal'),
+            ),
+            //Tombol hapus
+            ElevatedButton(
+              onPressed: () async {
+                await DatabaseHelper.instance
+                    .hapusLayanan(layanan['id'] as int);
+                if (context.mounted) Navigator.pop(context);
+                ambilDataLayanan();
+              },
+              child: const Text('Hapus'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
     @override
   Widget build(BuildContext context){
     //layanan yang namanya cocok dengan kata pencarian
