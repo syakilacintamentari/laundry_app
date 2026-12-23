@@ -272,7 +272,9 @@ class _PelangganPageState extends State<PelangganPage>{
                   ),
 
                   //Tombol hapus pelanggan
-                  IconButton(onPressed: () {},
+                  IconButton(onPressed: () {
+                  konfirmasiHapusPelanggan(pelanggan);
+                  },
                   icon: const Icon(
                     Icons.delete,
                     color: warnaPink,
