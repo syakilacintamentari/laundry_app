@@ -122,7 +122,7 @@ class _PelangganPageState extends State<PelangganPage>{
                 }
 
                 if (context.mounted) Navigator.pop(context);
-                
+
                 //Ambil ulang data supaya daftar langsung berubah
                 ambilDataPelanggan();
               },
@@ -133,6 +133,15 @@ class _PelangganPageState extends State<PelangganPage>{
       },
     );
   }
+
+  //Konfirmasi sebelum menghapus pelanggan
+  void konfirmasiHapusPelanggan(Map<String, dynamic> pelanggan) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Hapus Pelanggan'),
+          content: Text('Hapus pelanggan ${pelanggan['nama']}?'),
 
   @override
   Widget build(BuildContext context)
