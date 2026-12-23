@@ -88,6 +88,17 @@ class _PelangganPageState extends State<PelangganPage>{
               child: const Text('Batal'),
             ),
 
+             //Tombol simpan
+            ElevatedButton(
+              onPressed: () async {
+                
+                if (namaController.text.trim().isEmpty ||
+                    noHpController.text.trim().isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Nama dan nomor HP wajib diisi'),
+                    ),
+
   @override
   Widget build(BuildContext context)
   {
