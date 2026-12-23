@@ -24,6 +24,21 @@ class _LayananPageState extends State<LayananPage>
   List<Map<String, dynamic>> daftarLayanan = [];
 
   @override
+  void initState() {
+    super.initState();
+    //Ambil data layanan begitu halaman dibuka
+    ambilDataLayanan();
+  }
+  //Mengambil semua layanan dari database
+  Future<void> ambilDataLayanan() async {
+    final data = await DatabaseHelper.instance.ambilSemuaLayanan();
+    setState(() {
+      daftarLayanan = data;
+      lagiMemuat = false;
+    });
+  }
+  }
+    @override
   Widget build(BuildContext context){
     //layanan yang namanya cocok dengan kata pencarian
     final hasilCari = daftarLayanan.where((layanan)
